@@ -1,49 +1,20 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const projects = [
-  {
-    id: "red-vitalis",
-    href: "/proyectos/red-vitalis",
-    category: "Proyecto académico · Diplomado FEN · Taller integrado · Business Case AI-Driven · Salud y privacidad de datos",
-    title: "Red Vitalis: de una hipótesis cruda a un caso de negocio con evidencia",
-    description: "El taller de cierre del diplomado entregó una hipótesis sin validar. Con mi equipo elegimos salud, investigamos con usuarios sintéticos, corrimos un piloto A/B y llegué a un 'Go condicionado' respaldado por evidencia.",
-    tags: ["Business Case AI-Driven", "Estrategia de producto", "Investigación con usuarios sintéticos", "Experimentación A/B", "Modelo de negocio", "Ley 21.719"],
-    metrics: [
-      { num: "+48 pp", label: "Comprensión de uso de datos: 83% con portal vs. 35% sin él · Piloto con usuarios sintéticos" },
-      { num: "+17 pts", label: "NPS a favor del grupo con portal · Piloto con usuarios sintéticos" },
-    ],
-    image: "/image/red-vitalis-cover.webp",
-    imageBg: "var(--background-3)",
-  },
-  {
-    id: "checkout-marketplace",
-    href: "/proyectos/checkout-marketplace",
-    category: "Proyecto académico · Diplomado FEN · Experimentación, IA y validación de producto · E-commerce",
-    title: "Checkout Marketplace: validar una hipótesis de costo con un test A/B",
-    description: "El Checkout Conversion Rate de un marketplace cayó de 48% a 36%. Propuse mostrar el costo de despacho desde el carrito y lo validé con un test A/B simulado antes de escalar a rollout completo.",
-    tags: ["A/B Testing", "Prototipado", "Experimentación", "IA aplicada al diseño", "Growth"],
-    metrics: [
-      { num: "+8 pts", label: "Checkout Conversion Rate, variante B vs. A" },
-      { num: "3 semanas", label: "Test A/B simulado, split 50/50" },
-    ],
-    image: "/image/checkout-cover.webp",
-    imageBg: "var(--background-3)",
-  },
-  {
-    id: "wonderlust",
-    href: "/proyectos/wonderlust",
-    category: "Principios de interacción y leyes de UX · Prototipado con IA",
-    title: "Wonderlust: una bitácora de viajes diseñada con principios, no con intuición",
-    description: "Diseñé y prototipé de punta a punta una app que centraliza destinos de viaje, aplicando deliberadamente principios de interacción, leyes de UX y sesgos cognitivos en cada decisión.",
-    tags: ["Prototipado con IA", "Leyes de UX", "Sesgos cognitivos", "Diseño de interacción", "Mobile"],
-    metrics: [
-      { num: "2 campos", label: "Obligatorios para guardar un destino" },
-      { num: "3 ítems", label: "En la navegación principal" },
-    ],
-    image: "/image/wonderlust-cover.webp",
-    imageBg: "var(--background-3)",
-  },
+type Project = {
+  id: string;
+  href: string;
+  category: string;
+  title: string;
+  description: string;
+  tags: string[];
+  metrics: { num: string; label: string }[];
+  image: string;
+  imageBg: string;
+};
+
+/** Trabajos profesionales: tarjetas grandes */
+const professionalProjects: Project[] = [
   {
     id: "governance",
     href: "/proyectos/governance",
@@ -58,7 +29,67 @@ const projects = [
     image: "/afp-portada.webp",
     imageBg: "var(--background-3)",
   },
+  {
+    id: "teamwork",
+    href: "/proyectos/web-app-design",
+    category: "Teamwork Chile · Product Design · RRHH",
+    title: "De 60 campos a 4: un sistema donde cada dato se ingresa una sola vez",
+    description: "Teamwork reclutaba sobre planillas desconectadas. Diseñé una plataforma integrada desde la solicitud de un proceso hasta la contratación, con una sola regla: el dato se ingresa una vez.",
+    tags: ["UX Research", "Arquitectura de información", "Prototipado Hi-Fi", "Design System", "Validación con usuarios", "Low-code"],
+    metrics: [
+      { num: "−93%", label: "Campos por persona en el proceso de contratación" },
+      { num: "+3 pts", label: "Percepción de experiencia de los usuarios internos (sobre 7)" },
+    ],
+    image: "/image/teamwork-cover.webp",
+    imageBg: "var(--background-3)",
+  },
+  {
+    id: "dirplan",
+    href: "/proyectos/web-design",
+    category: "DIRPLAN · MOP · Consultoría UX/UI · Sector público",
+    title: "Rediseñar un sitio institucional del Estado con restricciones reales y entrega en dos meses",
+    description: "La Dirección de Planeamiento del Ministerio de Obras Públicas necesitaba migrar su sitio desde SharePoint a WordPress. Más que una migración técnica, era una oportunidad para resolver problemas de fondo.",
+    tags: ["Consultoría externa", "UX Research", "Arquitectura de información", "Mobile First", "Sistema Gubernamental", "Accesibilidad WCAG"],
+    metrics: [
+      { num: "−65%", label: "Pasos para encontrar información clave" },
+      { num: "88%", label: "Satisfacción en pruebas de usabilidad" },
+    ],
+    image: "/image/dirplan-cover.webp",
+    imageBg: "var(--background-3)",
+  },
 ];
+
+/** Proyectos académicos del diplomado: tarjetas compactas */
+const diplomaProjects: Pick<Project, "id" | "href" | "category" | "title" | "image" | "imageBg">[] = [
+  {
+    id: "red-vitalis",
+    href: "/proyectos/red-vitalis",
+    category: "Taller integrado · Business Case AI-Driven",
+    title: "Red Vitalis: de una hipótesis cruda a un caso de negocio con evidencia",
+    image: "/image/red-vitalis-cover.webp",
+    imageBg: "var(--background-3)",
+  },
+  {
+    id: "checkout-marketplace",
+    href: "/proyectos/checkout-marketplace",
+    category: "Experimentación, IA y validación de producto",
+    title: "Checkout Marketplace: validar una hipótesis de costo con un test A/B",
+    image: "/image/checkout-cover.webp",
+    imageBg: "var(--background-3)",
+  },
+  {
+    id: "wonderlust",
+    href: "/proyectos/wonderlust",
+    category: "Principios de interacción · Prototipado con IA",
+    title: "Wonderlust: una bitácora de viajes diseñada con principios, no con intuición",
+    image: "/image/wonderlust-cover.webp",
+    imageBg: "var(--background-3)",
+  },
+];
+
+const hideOnError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+  (e.target as HTMLImageElement).style.display = "none";
+};
 
 export function Projects() {
   return (
@@ -85,29 +116,15 @@ export function Projects() {
           </p>
         </div>
 
-        {/* Grilla 2x2 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((project) => (
+        {/* Trabajos profesionales */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {professionalProjects.map((project) => (
             <Link
               key={project.id}
               to={project.href}
               className="group flex flex-col bg-muted rounded-2xl overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300 relative"
-              style={{
-                border: project.id === "red-vitalis" ? "2px solid var(--primary)" : "1px solid var(--border)",
-              }}
+              style={{ border: "1px solid var(--border)" }}
             >
-              {project.id === "red-vitalis" && (
-                <span
-                  style={{
-                    position: "absolute", top: "12px", right: "12px", zIndex: 10,
-                    background: "var(--primary)", color: "var(--primary-foreground)",
-                    fontSize: "10px", fontWeight: 600, letterSpacing: "0.08em",
-                    textTransform: "uppercase", padding: "3px 10px", borderRadius: "999px",
-                  }}
-                >
-                  Destacado
-                </span>
-              )}
               {/* Imagen — parte superior */}
               <div
                 className="overflow-hidden"
@@ -119,10 +136,7 @@ export function Projects() {
                   className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500"
                   loading="lazy"
                   decoding="async"
-                  onError={(e) => {
-                    const target = e.target as HTMLImageElement;
-                    target.style.display = "none";
-                  }}
+                  onError={hideOnError}
                 />
               </div>
 
@@ -180,6 +194,67 @@ export function Projects() {
               </div>
             </Link>
           ))}
+        </div>
+
+        {/* Formación: diplomado */}
+        <div style={{ marginTop: "5rem" }}>
+          <div className="mb-8">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-6 h-px bg-primary" />
+              <p className="text-xs font-medium tracking-widest uppercase text-primary">
+                Proyectos académicos
+              </p>
+            </div>
+            <h3
+              className="text-foreground mb-3"
+              style={{ fontFamily: "var(--font-serif)", letterSpacing: "-0.02em", fontSize: "clamp(1.5rem, 2.5vw, 1.875rem)", lineHeight: 1.25 }}
+            >
+              Diplomado en Estrategia de Producto en la Era de la IA
+            </h3>
+            <p className="text-foreground/60 max-w-xl leading-relaxed">
+              FEN, Universidad de Chile · 2026
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {diplomaProjects.map((project) => (
+              <Link
+                key={project.id}
+                to={project.href}
+                className="group flex flex-col bg-muted rounded-2xl overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
+                style={{ border: "1px solid var(--border)" }}
+              >
+                <div
+                  className="overflow-hidden"
+                  style={{ background: project.imageBg, aspectRatio: "16/9" }}
+                >
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500"
+                    loading="lazy"
+                    decoding="async"
+                    onError={hideOnError}
+                  />
+                </div>
+                <div className="flex flex-col flex-1" style={{ padding: "1.25rem" }}>
+                  <p className="text-xs font-medium tracking-widest uppercase text-primary mb-3">
+                    {project.category}
+                  </p>
+                  <h4
+                    className="text-lg text-foreground mb-4 leading-tight"
+                    style={{ fontFamily: "var(--font-serif)", letterSpacing: "-0.01em" }}
+                  >
+                    {project.title}
+                  </h4>
+                  <span className="inline-flex items-center gap-2 text-sm font-medium text-primary group-hover:gap-3 transition-all mt-auto">
+                    Ver proyecto
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

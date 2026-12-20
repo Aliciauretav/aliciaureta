@@ -25,15 +25,33 @@ export function Navigation() {
   const isActive = (path: string) => location.pathname === path;
   const isProjectsActive = location.pathname.startsWith("/proyectos");
 
-  const projectItems = [
-    { name: "Red Vitalis — Portal de Transparencia de Datos", href: "/proyectos/red-vitalis" },
-    { name: "Checkout Marketplace", href: "/proyectos/checkout-marketplace" },
-    { name: "Wonderlust — Bitácora de viajes", href: "/proyectos/wonderlust" },
-    { name: "AFP Modelo — Gobernanza de diseño", href: "/proyectos/governance" },
-    { name: "Audix — Tracking de calidad UX", href: "/proyectos/audix" },
-    { name: "Teamwork — Digitalización RRHH", href: "/proyectos/web-app-design" },
-    { name: "DIRPLAN — Rediseño institucional", href: "/proyectos/web-design" },
+  const projectGroups = [
+    {
+      label: "Profesionales",
+      items: [
+        { name: "AFP Modelo — Gobernanza de diseño", href: "/proyectos/governance" },
+        { name: "Teamwork — Digitalización RRHH", href: "/proyectos/web-app-design" },
+        { name: "DIRPLAN — Rediseño institucional", href: "/proyectos/web-design" },
+        { name: "Audix — Tracking de calidad UX", href: "/proyectos/audix" },
+      ],
+    },
+    {
+      label: "Diplomado en IA · FEN",
+      items: [
+        { name: "Red Vitalis — Portal de Transparencia de Datos", href: "/proyectos/red-vitalis" },
+        { name: "Checkout Marketplace", href: "/proyectos/checkout-marketplace" },
+        { name: "Wonderlust — Bitácora de viajes", href: "/proyectos/wonderlust" },
+      ],
+    },
   ];
+
+  const groupLabelStyle = {
+    fontSize: "11px",
+    fontWeight: 600,
+    letterSpacing: "0.08em",
+    textTransform: "uppercase" as const,
+    color: "var(--primary)",
+  };
 
   const navItemClass = "text-sm transition-all duration-200 ease-in-out relative py-1 px-3";
 
@@ -124,15 +142,22 @@ export function Navigation() {
               {isProjectsOpen && (
                 <div className="absolute top-full left-0 pt-3">
                   <div className="w-64 bg-card border border-border rounded-xl shadow-lg overflow-hidden">
-                    {projectItems.map((item) => (
-                      <Link
-                        key={item.name}
-                        to={item.href}
-                        className="block px-4 py-3 text-sm text-foreground/70 hover:bg-secondary hover:text-primary transition-colors border-b border-border last:border-0"
-                        onClick={() => setIsProjectsOpen(false)}
-                      >
-                        {item.name}
-                      </Link>
+                    {projectGroups.map((group, gi) => (
+                      <div key={group.label} className={gi > 0 ? "border-t border-border" : ""}>
+                        <p className="px-4" style={{ ...groupLabelStyle, paddingTop: "0.75rem", paddingBottom: "0.25rem" }}>
+                          {group.label}
+                        </p>
+                        {group.items.map((item) => (
+                          <Link
+                            key={item.name}
+                            to={item.href}
+                            className="block px-4 py-3 text-sm text-foreground/70 hover:bg-secondary hover:text-primary transition-colors"
+                            onClick={() => setIsProjectsOpen(false)}
+                          >
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -266,15 +291,21 @@ export function Navigation() {
 
                 {isProjectsOpen && (
                   <div className="ml-4 flex flex-col">
-                    {projectItems.map((item) => (
-                      <Link
-                        key={item.name}
-                        to={item.href}
-                        className="text-sm text-foreground/60 hover:text-primary transition-colors py-3.5"
-                        onClick={() => { setIsOpen(false); setIsProjectsOpen(false); }}
-                      >
-                        {item.name}
-                      </Link>
+                    {projectGroups.map((group) => (
+                      <div key={group.label} className="flex flex-col">
+                        <p style={{ ...groupLabelStyle, paddingTop: "0.75rem" }}>{group.label}</p>
+                        {group.items.map((item) => (
+                          <Link
+                            key={item.name}
+                            to={item.href}
+                            className="text-sm text-foreground/60 hover:text-primary transition-colors"
+                            style={{ paddingTop: "0.625rem", paddingBottom: "0.625rem" }}
+                            onClick={() => { setIsOpen(false); setIsProjectsOpen(false); }}
+                          >
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
                     ))}
                   </div>
                 )}
