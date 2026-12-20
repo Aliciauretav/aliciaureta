@@ -12,7 +12,10 @@ export function Hero() {
 
   const scrollToProjects = (e: React.MouseEvent) => {
     e.preventDefault();
-    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("projects")?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start",
+    });
   };
 
   return (
@@ -197,6 +200,10 @@ export function Hero() {
               >
                 <img
                   src="/image/alicia-hero.webp"
+                  width={1024}
+                  height={1536}
+                  {...{ fetchpriority: "high" }}
+                  decoding="async"
                   alt="Alicia Ureta, Senior Product Designer · Design Lead"
                   className="w-full h-full object-cover object-center"
                   onError={(e) => {
