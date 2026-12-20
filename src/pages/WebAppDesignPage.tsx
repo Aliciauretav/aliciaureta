@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 
 const metrics = [
-  { icon: TrendingUp, value: "−93%", label: "De más de 60 campos a 4 por cada involucrado en el proceso." },
+  { icon: TrendingUp, value: "−93%", label: "De 60 campos a 4 por cada involucrado en el proceso." },
   { icon: Users, value: "~20 personas", label: "Psicólogos, analistas de reclutamiento y de RRHH y KAM usan la plataforma para gestionar la base de unos 5.000 candidatos que mueve Teamwork." },
   { icon: BarChart3, value: "+3 pts", label: "En la percepción de experiencia de los usuarios internos de la plataforma, en una escala de 1 a 7." },
 ];
@@ -118,7 +118,7 @@ export function WebAppDesignPage() {
                     Trabajé en el proyecto durante todo mi tiempo en Teamwork, de febrero de 2023 a junio de 2024; la plataforma siguió creciendo después.
                   </p>
                   <p className="text-foreground/60 leading-relaxed mb-6">
-                    Teamwork reclutaba sobre planillas desconectadas, y cada persona del proceso reescribía más de 60 campos por candidato. Diseñé una plataforma integrada desde la solicitud de un proceso hasta la contratación, con una sola regla: el dato se ingresa una vez.
+                    Teamwork reclutaba sobre planillas desconectadas, y cada persona del proceso reescribía 60 campos por candidato. Diseñé una plataforma integrada desde la solicitud de un proceso hasta la contratación, con una sola regla: el dato se ingresa una vez.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {["UX Research", "Arquitectura de información", "Prototipado Hi-Fi", "Design System", "Validación con usuarios", "Low-code"].map((tag) => (
@@ -160,7 +160,7 @@ export function WebAppDesignPage() {
               {/* El problema */}
               <CaseSection label="El problema">
                 <Prose>
-                  <p>Teamwork, empresa chilena de recursos humanos, operaba su reclutamiento sobre una red de planillas desconectadas. Los datos de cada candidato se ingresaban a mano varias veces: en selección, en operaciones y en RRHH, con formularios de más de 60 campos por cada involucrado.</p>
+                  <p>Teamwork, empresa chilena de recursos humanos, operaba su reclutamiento sobre una red de planillas desconectadas. Los datos de cada candidato se ingresaban a mano varias veces: en selección, en operaciones y en RRHH, con formularios de 60 campos por cada involucrado.</p>
                   <p>Eso tenía tres costos: errores de tipeo que viajaban entre áreas, un proceso sin trazabilidad y horas que los reclutadores necesitaban para su trabajo real.</p>
                   <p>El desafío era digitalizar y centralizar el proceso completo, desde la solicitud de una búsqueda hasta el ingreso laboral del candidato contratado.</p>
                 </Prose>
@@ -222,8 +222,8 @@ export function WebAppDesignPage() {
                 <CaseFigure
                   sideBySide
                   images={[
-                    { src: `${IMG}tw-02-arquitectura-existente.webp`, width: 913, height: 355, alt: "Arquitectura de información existente: una sola rama de Selección masiva con procesos, consulta de RUT y operaciones separados" },
-                    { src: `${IMG}tw-03-arquitectura-propuesta.webp`, width: 745, height: 532, alt: "Arquitectura de información propuesta: Plataforma Teamwork con Selección masiva y Selección profesional en paralelo y cinco módulos comunes" },
+                    { src: `${IMG}tw-02-arquitectura-existente.webp`, width: 1825, height: 709, alt: "Arquitectura de información existente: una sola rama de Selección masiva con procesos, consulta de RUT y operaciones separados" },
+                    { src: `${IMG}tw-03-arquitectura-propuesta.webp`, width: 1489, height: 1065, alt: "Arquitectura de información propuesta: Plataforma Teamwork con Selección masiva y Selección profesional en paralelo y cinco módulos comunes" },
                   ]}
                   caption="Antes, una sola rama de selección masiva. Después, selección masiva y profesional con la misma estructura y cinco módulos comunes."
                 />
@@ -282,7 +282,7 @@ export function WebAppDesignPage() {
               {/* Resultado */}
               <CaseSection label="Resultado" muted>
                 <Prose>
-                  <p>Una plataforma que cubre el flujo completo, de la solicitud a la contratación, donde cada involucrado pasó de más de 60 campos a 4. Incluye validación de datos en origen, trazabilidad por proceso, notificaciones en tiempo real, informe psicolaboral integrado, cuadro comparativo de candidatos para gestionar ternas, informe de referencias laborales, diseño responsive para trabajo en terreno y autenticación OTP.</p>
+                  <p>Una plataforma que cubre el flujo completo, de la solicitud a la contratación, donde cada involucrado pasó de 60 campos a 4. Incluye validación de datos en origen, trazabilidad por proceso, notificaciones en tiempo real, informe psicolaboral integrado, cuadro comparativo de candidatos para gestionar ternas, informe de referencias laborales, diseño responsive para trabajo en terreno y autenticación OTP.</p>
                 </Prose>
                 <CaseFigure
                   images={[{ src: `${IMG}tw-11-asistencia-validacion.webp`, width: 2400, height: 1249, alt: "Módulo de asistencia y validación para pasar lista, validar y bloquear candidatos por cliente, en escritorio y celular" }]}
