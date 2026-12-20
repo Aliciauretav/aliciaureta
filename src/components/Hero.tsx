@@ -171,7 +171,7 @@ export function Hero() {
                   −93%
                 </p>
                 <p className="text-xs text-foreground/70 mt-1">
-                  Teamwork · campos en contratación<br />de +300 personas
+                  Teamwork · campos por persona en el<br />proceso de contratación
                 </p>
               </div>
               <div>

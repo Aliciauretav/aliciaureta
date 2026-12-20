@@ -7,7 +7,7 @@ const metrics = [
   {
     value: "+3 pts",
     suffix: "",
-    desc: "Teamwork · mejora en la escala de percepción de experiencia (sobre 7)",
+    desc: "Teamwork · percepción de experiencia de los usuarios internos (sobre 7)",
   },
   {
     value: "88%",

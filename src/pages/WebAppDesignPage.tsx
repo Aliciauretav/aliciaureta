@@ -1,45 +1,54 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
+import { CaseFigure } from "../components/CaseFigure";
 import { ArrowUpRight, ArrowLeft, TrendingUp, Users, BarChart3, Search, Layers, TestTube, Rocket, Eye } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 
 const metrics = [
-  { icon: TrendingUp, value: "−93%", label: "Inputs en el proceso de contratación (de 60 a 4)" },
-  { icon: Users, value: "+300", label: "Personas con flujo de contratación optimizado" },
-  { icon: BarChart3, value: "+3 pts", label: "Mejora en escala de percepción de experiencia (sobre 7)" },
+  { icon: TrendingUp, value: "−93%", label: "De más de 60 campos a 4 por cada involucrado en el proceso." },
+  { icon: Users, value: "~20 personas", label: "Psicólogos, analistas de reclutamiento y de RRHH y KAM usan la plataforma para gestionar la base de unos 5.000 candidatos que mueve Teamwork." },
+  { icon: BarChart3, value: "+3 pts", label: "En la percepción de experiencia de los usuarios internos de la plataforma, en una escala de 1 a 7." },
 ];
 
 const process = [
-  { step: "1", title: "Descubrir", icon: Search, desc: "Entrevistas con RRHH, mapeo de pain points y auditoría del sistema existente" },
+  { step: "1", title: "Descubrir", icon: Search, desc: "Entrevistas con 5 usuarios de RRHH, selección y operaciones, y auditoría del sistema existente" },
   { step: "2", title: "Redefinir scope", icon: Layers, desc: "Detección de problema raíz en plataforma legada — decisión de ampliar el proyecto" },
   { step: "3", title: "Diseñar", icon: Eye, desc: "Arquitectura de información, prototipos Hi-Fi y UI Kit unificado para dos stacks tecnológicos" },
-  { step: "4", title: "Validar", icon: TestTube, desc: "Testing con usuarios, iteración y ajustes sobre flujo real" },
+  { step: "4", title: "Validar", icon: TestTube, desc: "Pruebas de usabilidad moderadas, iteración y ajustes sobre el flujo real" },
   { step: "5", title: "Lanzar", icon: Rocket, desc: "Seguimiento post-lanzamiento y medición de resultados con KPIs del área" },
 ];
 
-const beforeAfter = {
-  before: [
-    "Plataforma digital con flujos incompletos",
-    "60 campos de entrada por proceso",
-    "Errores operacionales frecuentes",
-    "Baja adopción del equipo de RRHH",
-  ],
-  after: [
-    "Flujo rediseñado end-to-end",
-    "4 inputs esenciales por proceso",
-    "Reducción de errores operacionales",
-    "+3 puntos en percepción de experiencia",
-  ],
-};
-
-const keyImages = [
-  { label: "Arquitectura de información", desc: "Muestra el razonamiento estructural del rediseño", src: "/image/arquitecturaTW.png" },
-  { label: "Mockup final Hi-Fi", desc: "Pantalla representativa del resultado", src: "/image/mockupTW.png" },
-  { label: "Digitalización de informes", desc: "Proceso de transformación de documentos clave", src: "https://aliciaureta.com/image/informeTW.png" },
+const quotes = [
+  { text: "Es frustrante cuando ingreso todos los datos y la plataforma se pega o se cae.", author: "Analista de reclutamiento" },
+  { text: "Mi trabajo es asegurarme de gestionar la avalancha de datos que enfrentamos todos los días.", author: "Analista de operaciones" },
 ];
+
+const IMG = "/image/";
+
+/** Bloque de texto del caso: antetítulo, título opcional y contenido */
+function CaseSection({ label, title, muted = false, children }: { label: string; title?: string; muted?: boolean; children: ReactNode }) {
+  return (
+    <div className={`px-8 lg:px-12 py-12 border-t border-border ${muted ? "bg-muted/40" : ""}`}>
+      <p className="text-xs font-medium tracking-widest uppercase text-primary mb-4">{label}</p>
+      {title && (
+        <h2
+          className="text-foreground mb-6 leading-tight"
+          style={{ fontFamily: "var(--font-serif)", letterSpacing: "-0.02em", fontSize: "clamp(1.5rem, 2.5vw, 1.875rem)", lineHeight: 1.25, maxWidth: "48rem" }}
+        >
+          {title}
+        </h2>
+      )}
+      {children}
+    </div>
+  );
+}
+
+function Prose({ children }: { children: ReactNode }) {
+  return <div className="space-y-4 text-lg text-foreground/70 leading-relaxed" style={{ maxWidth: "48rem" }}>{children}</div>;
+}
 
 export function WebAppDesignPage() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -85,28 +94,31 @@ export function WebAppDesignPage() {
                 <div className="aspect-[4/3] lg:aspect-auto overflow-hidden bg-[#E8F0F5]">
                   <img
                     src="/image/teamwork-cover.webp"
-                    alt="Digitalización RRHH Teamwork"
+                    alt="Mockup de la plataforma de reclutamiento de Teamwork en una tablet y un celular"
                     className="w-full h-full object-cover"
-                    loading="lazy"
+                    loading="eager"
                     onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                   />
                 </div>
                 <div className="p-8 lg:p-12 flex flex-col justify-center">
                   <p className="text-xs font-medium tracking-widest uppercase text-primary mb-4">
-                    Product Design · UX Research · Rediseño
+                    Teamwork Chile · Product Design · RRHH · 2023–2024
                   </p>
                   <h1
                     className="text-3xl lg:text-4xl text-foreground mb-5 leading-tight"
                     style={{ fontFamily: "var(--font-serif)", letterSpacing: "-0.02em" }}
                   >
-                    De un proceso roto a una plataforma que la gente realmente usa
+                    De 60 campos a 4: un sistema donde cada dato se ingresa una sola vez
                   </h1>
-                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm mb-6 w-fit" style={{ background: "var(--background-3)", color: "var(--primary)" }}>
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                    UX/UI Designer — Liderazgo de producto y diseño end-to-end
+                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm mb-4 w-fit" style={{ background: "var(--background-3)", color: "var(--primary)" }}>
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                    Diseñadora UX/UI · a cargo del diseño de producto end-to-end, de la investigación al UI kit
                   </span>
+                  <p className="text-sm text-foreground/60 leading-relaxed mb-6">
+                    Trabajé en el proyecto durante todo mi tiempo en Teamwork, de febrero de 2023 a junio de 2024; la plataforma siguió creciendo después.
+                  </p>
                   <p className="text-foreground/60 leading-relaxed mb-6">
-                    Teamwork Chile tenía una plataforma digital de reclutamiento que no funcionaba como debía: flujos incompletos, demasiados pasos y una experiencia que generaba errores y frustración en el equipo de RRHH.
+                    Teamwork reclutaba sobre planillas desconectadas, y cada persona del proceso reescribía más de 60 campos por candidato. Diseñé una plataforma integrada desde la solicitud de un proceso hasta la contratación, con una sola regla: el dato se ingresa una vez.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {["UX Research", "Arquitectura de información", "Prototipado Hi-Fi", "Design System", "Validación con usuarios", "Low-code"].map((tag) => (
@@ -118,16 +130,8 @@ export function WebAppDesignPage() {
                 </div>
               </div>
 
-              {/* Propósito */}
-              <div className="px-8 lg:px-12 py-12 border-t border-border bg-muted/40">
-                <p className="text-xs font-medium tracking-widest uppercase text-primary mb-4">Propósito del proyecto</p>
-                <p className="text-lg text-foreground/70 leading-relaxed max-w-3xl">
-                  Teamwork Chile necesitaba digitalizar su proceso de reclutamiento, pero el verdadero desafío apareció en el camino: la plataforma existente no validaba datos, el departamento se reestructuró a mitad del proyecto y el scope creció para incluir dos tecnologías distintas. Tomé la decisión de expandir el alcance, coordinar dos equipos en paralelo y crear un sistema de diseño que unificara los productos — porque sin eso, el rediseño no iba a funcionar.
-                </p>
-              </div>
-
               {/* Métricas */}
-              <div className="px-8 lg:px-12 py-12 border-t border-border">
+              <div className="px-8 lg:px-12 py-12 border-t border-border bg-muted/40">
                 <p className="text-xs font-medium tracking-widest uppercase text-primary mb-8">Métricas de impacto</p>
                 <div className="grid md:grid-cols-3 gap-6">
                   {metrics.map((m, i) => {
@@ -153,38 +157,38 @@ export function WebAppDesignPage() {
                 </div>
               </div>
 
-              {/* Antes y después */}
-              <div className="px-8 lg:px-12 py-12 border-t border-border bg-muted/40">
-                <p className="text-xs font-medium tracking-widest uppercase text-primary mb-8">Antes y después</p>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="rounded-2xl p-6" style={{ background: "#FCEBEB" }}>
-                    <p className="text-xs font-medium uppercase tracking-wider mb-4" style={{ color: "#A32D2D" }}>Antes</p>
-                    <ul className="space-y-3">
-                      {beforeAfter.before.map((item, i) => (
-                        <li key={i} className="flex items-start gap-3 text-sm" style={{ color: "#791F1F" }}>
-                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "#A32D2D" }} />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="rounded-2xl p-6" style={{ background: "#EAF3DE" }}>
-                    <p className="text-xs font-medium uppercase tracking-wider mb-4" style={{ color: "#3B6D11" }}>Después</p>
-                    <ul className="space-y-3">
-                      {beforeAfter.after.map((item, i) => (
-                        <li key={i} className="flex items-start gap-3 text-sm" style={{ color: "#27500A" }}>
-                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "#3B6D11" }} />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+              {/* El problema */}
+              <CaseSection label="El problema">
+                <Prose>
+                  <p>Teamwork, empresa chilena de recursos humanos, operaba su reclutamiento sobre una red de planillas desconectadas. Los datos de cada candidato se ingresaban a mano varias veces: en selección, en operaciones y en RRHH, con formularios de más de 60 campos por cada involucrado.</p>
+                  <p>Eso tenía tres costos: errores de tipeo que viajaban entre áreas, un proceso sin trazabilidad y horas que los reclutadores necesitaban para su trabajo real.</p>
+                  <p>El desafío era digitalizar y centralizar el proceso completo, desde la solicitud de una búsqueda hasta el ingreso laboral del candidato contratado.</p>
+                </Prose>
+              </CaseSection>
+
+              {/* Para quién */}
+              <CaseSection label="Para quién" muted>
+                <Prose>
+                  <p>Cuatro perfiles con necesidades distintas dentro de un mismo flujo: psicólogos y analistas de reclutamiento, analistas de RRHH y KAM de operaciones. Entrevisté a 5 usuarios de estos perfiles y después validé los flujos con pruebas de usabilidad moderadas.</p>
+                </Prose>
+                <div className="grid md:grid-cols-2 gap-6" style={{ marginTop: "2rem", maxWidth: "64rem" }}>
+                  {quotes.map((q) => (
+                    <blockquote key={q.author} style={{ borderLeft: "2px solid var(--primary)", paddingLeft: "1.25rem", borderRadius: 0 }}>
+                      <p className="text-base text-foreground/70 leading-relaxed mb-2" style={{ fontFamily: "var(--font-serif)", fontStyle: "italic" }}>
+                        "{q.text}"
+                      </p>
+                      <footer className="text-sm text-foreground/60">{q.author}</footer>
+                    </blockquote>
+                  ))}
                 </div>
-              </div>
+                <CaseFigure
+                  images={[{ src: `${IMG}tw-01-user-personas.webp`, width: 1410, height: 716, alt: "Fichas de user personas de los perfiles de reclutamiento, RRHH y operaciones, con sus objetivos y frustraciones" }]}
+                  caption="Perfiles construidos a partir de 5 entrevistas; las fotos son ilustrativas."
+                />
+              </CaseSection>
 
               {/* Proceso */}
-              <div className="px-8 lg:px-12 py-12 border-t border-border">
-                <p className="text-xs font-medium tracking-widest uppercase text-primary mb-8">Proceso de diseño</p>
+              <CaseSection label="Proceso de diseño">
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "1rem" }}>
                   {process.map((step, i) => {
                     const Icon = step.icon;
@@ -206,51 +210,117 @@ export function WebAppDesignPage() {
                     );
                   })}
                 </div>
-              </div>
+              </CaseSection>
 
-              {/* Imágenes clave */}
-              <div className="px-8 lg:px-12 py-12 border-t border-border bg-muted/40">
-                <p className="text-xs font-medium tracking-widest uppercase text-primary mb-8">Imágenes del proceso</p>
-                <div className="grid md:grid-cols-3 gap-6">
-                  {keyImages.map((img, i) => (
-                    <div key={i} className="rounded-xl overflow-hidden border border-border bg-card">
-                      <div className="aspect-[4/3] bg-muted overflow-hidden">
-                        <img
-                          src={img.src}
-                          alt={img.label}
-                          className="w-full h-full object-cover"
-                          loading="lazy"
-                          onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-                        />
-                      </div>
-                      <div className="p-4">
-                        <p className="text-sm font-medium text-foreground mb-1">{img.label}</p>
-                        <p className="text-xs text-foreground/50">{img.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              {/* Decisión 1 */}
+              <CaseSection label="Decisión 1" title="El dato se ingresa una sola vez" muted>
+                <Prose>
+                  <p>La premisa de la plataforma fue que cada dato entra una vez y después cada persona ve lo que necesita cuando lo necesita, sin reescribir ni traspasar planillas entre áreas.</p>
+                  <p>La diseñé con arquitectura modular para lanzar un MVP funcional y sumar módulos sin frenar el desarrollo. El primero fue el módulo de selección, sobre tres pilares: gestión de procesos, base de candidatos y asignación de candidatos a procesos. Un candidato descartado de un proceso quedaba disponible para otros, así que nadie volvía a perder sus datos entre búsquedas.</p>
+                  <p>La arquitectura de información muestra el cambio. Antes, la plataforma tenía una sola rama, Selección masiva, con procesos, consulta de RUT y operaciones separados. La propuesta la ordena como Plataforma Teamwork, con Selección masiva y Selección profesional en paralelo, cada una con procesos, candidatos y selección, y cinco módulos comunes: consulta de RUT, validación del cliente, solicitud de vacante, gestión de transporte y asistencia y validación.</p>
+                </Prose>
+                <CaseFigure
+                  sideBySide
+                  images={[
+                    { src: `${IMG}tw-02-arquitectura-existente.webp`, width: 913, height: 355, alt: "Arquitectura de información existente: una sola rama de Selección masiva con procesos, consulta de RUT y operaciones separados" },
+                    { src: `${IMG}tw-03-arquitectura-propuesta.webp`, width: 745, height: 532, alt: "Arquitectura de información propuesta: Plataforma Teamwork con Selección masiva y Selección profesional en paralelo y cinco módulos comunes" },
+                  ]}
+                  caption="Antes, una sola rama de selección masiva. Después, selección masiva y profesional con la misma estructura y cinco módulos comunes."
+                />
+                <CaseFigure
+                  images={[{ src: `${IMG}tw-04-postulacion-candidato.webp`, width: 2370, height: 3384, maxWidth: "560px", alt: "Formulario de postulación en el que el candidato completa su registro, en versión escritorio y celular" }]}
+                  caption="El dato entra una sola vez y en el origen: el propio candidato completa su registro, en escritorio o en el celular."
+                />
+                <CaseFigure
+                  images={[{ src: `${IMG}tw-05-mvp-seleccion.webp`, width: 1410, height: 402, alt: "Pantallas del MVP del módulo de selección con procesos activos, candidatos habilitados y candidatos validados por el cliente" }]}
+                  caption="MVP del módulo de selección: procesos activos, candidatos habilitados y candidatos validados por el cliente. Cada candidato se ingresa una vez con su RUT."
+                />
+                <CaseFigure
+                  images={[{ src: `${IMG}tw-06-flujo-candidato.webp`, width: 1410, height: 640, alt: "Diagrama de flujo del recorrido de un candidato, desde el ingreso con RUT hasta la validación o el descarte por el cliente" }]}
+                  caption="El recorrido de un candidato: si existe, se reutiliza; si el cliente lo descarta, vuelve a quedar disponible para otros procesos."
+                />
+              </CaseSection>
+
+              {/* Decisión 2 */}
+              <CaseSection label="Decisión 2" title="Ampliar el alcance y asumir el retraso">
+                <Prose>
+                  <p>En la primera entrega apareció un problema de fondo. La plataforma antigua de solicitud de procesos no validaba datos, y la información se perdía al integrarse con el módulo nuevo. Al mismo tiempo, el área de selección se reestructuró y necesitaba trazabilidad completa para alimentar un Power BI con sus KPIs.</p>
+                  <p>Decidí sumar el módulo de solicitud de procesos a la plataforma, aunque eso retrasara la entrega. Sin un dato válido desde el origen, simplificar la interfaz no iba a servir.</p>
+                </Prose>
+                <CaseFigure
+                  images={[{ src: `${IMG}tw-07-solicitud-procesos.webp`, width: 560, height: 1180, maxWidth: "380px", alt: "Pantalla del módulo de solicitud de procesos con campos validados" }]}
+                  caption="El módulo que se sumó con el pivote: la solicitud de procesos, con datos validados desde el origen."
+                />
+              </CaseSection>
+
+              {/* Decisión 3 */}
+              <CaseSection label="Decisión 3" title="Un UI kit para dos tecnologías" muted>
+                <Prose>
+                  <p>El equipo de infraestructura trabajaba con tecnologías Microsoft, así que parte del desarrollo debía hacerse en Power Apps y otra parte era desarrollo propio. Para que la experiencia se sintiera como un solo producto, creé una guía de estilo y un UI kit que cubría ambas tecnologías. Resolví desde la capa visual un problema de fragmentación técnica.</p>
+                </Prose>
+                <CaseFigure
+                  images={[{ src: `${IMG}tw-08-reclutamiento-claro-oscuro.webp`, width: 728, height: 1292, maxWidth: "440px", alt: "Pantallas de reclutamiento en escritorio y móvil, en modo claro y modo oscuro, con el mismo lenguaje visual" }]}
+                  caption="Un mismo lenguaje visual en escritorio y móvil, en modo claro y oscuro, para pantallas hechas en dos tecnologías."
+                />
+              </CaseSection>
+
+              {/* Hallazgo */}
+              <CaseSection label="Un hallazgo en el camino">
+                <Prose>
+                  <p>En el reclutamiento profesional, los psicólogos debían registrar entrevistas psicolaborales y entregar informes con la gráfica corporativa. De ahí nació un módulo que no estaba en el plan: registrar la evaluación en la plataforma y exportar el informe listo para el cliente.</p>
+                </Prose>
+                <CaseFigure
+                  images={[{ src: `${IMG}tw-09-psicolaboral-formulario.webp`, width: 1026, height: 832, maxWidth: "760px", alt: "Formulario de evaluación psicolaboral con el gráfico de competencias del candidato" }]}
+                  caption="La evaluación psicolaboral se registra en la plataforma, con el gráfico de competencias calculado al momento."
+                />
+                <CaseFigure
+                  images={[{ src: `${IMG}tw-10-psicolaboral-informe.webp`, width: 1026, height: 406, maxWidth: "760px", alt: "Informe psicolaboral exportado con la gráfica corporativa de Teamwork" }]}
+                  caption="El informe sale listo para el cliente, con la gráfica corporativa de Teamwork."
+                />
+              </CaseSection>
+
+              {/* Resultado */}
+              <CaseSection label="Resultado" muted>
+                <Prose>
+                  <p>Una plataforma que cubre el flujo completo, de la solicitud a la contratación, donde cada involucrado pasó de más de 60 campos a 4. Incluye validación de datos en origen, trazabilidad por proceso, notificaciones en tiempo real, informe psicolaboral integrado, cuadro comparativo de candidatos para gestionar ternas, informe de referencias laborales, diseño responsive para trabajo en terreno y autenticación OTP.</p>
+                </Prose>
+                <CaseFigure
+                  images={[{ src: `${IMG}tw-11-asistencia-validacion.webp`, width: 2400, height: 1249, alt: "Módulo de asistencia y validación para pasar lista, validar y bloquear candidatos por cliente, en escritorio y celular" }]}
+                  caption="Operaciones pasa lista, valida y bloquea candidatos por cliente, desde el escritorio o en terreno."
+                />
+                <CaseFigure
+                  images={[{ src: `${IMG}tw-12-dashboard-contratacion.webp`, width: 2368, height: 2290, maxWidth: "760px", alt: "Dashboard de contratación con el estado de cada solicitud y contrato en un resumen" }]}
+                  caption="La trazabilidad que pidió el área: el estado de cada solicitud y contrato en un solo resumen."
+                />
+                <CaseFigure
+                  images={[{ src: `${IMG}tw-13-informes-exportados.webp`, width: 1351, height: 889, alt: "Informes exportados desde la plataforma: cuadro comparativo de candidatos, informe psicolaboral y referencias laborales" }]}
+                  caption="Cuadro comparativo para gestionar ternas, informe psicolaboral y referencias laborales, generados desde la plataforma."
+                />
+                <CaseFigure
+                  images={[{ src: `${IMG}tw-14-prototipo-remuneraciones.gif`, width: 720, height: 521, maxWidth: "720px", alt: "Animación del prototipo de ingreso del contratado a remuneraciones, con su ficha completa y el envío a Softland" }]}
+                  caption="El último paso del flujo: el ingreso del contratado a remuneraciones, con su ficha completa y el envío a Softland."
+                />
+                <CaseFigure
+                  zoomable
+                  images={[{ src: `${IMG}tw-15-flujo-general.webp`, width: 1410, height: 490, maxWidth: "720px", alt: "Diagrama del flujo completo de reclutamiento, de la solicitud a la contratación, con todas las plataformas involucradas" }]}
+                  caption="El flujo completo, de la solicitud a la contratación, con todas las plataformas involucradas."
+                />
+              </CaseSection>
 
               {/* Lo que aprendí */}
-              <div className="px-8 lg:px-12 py-12 border-t border-border">
-                <p className="text-xs font-medium tracking-widest uppercase text-primary mb-4">Lo que aprendí</p>
-                <p className="text-lg text-foreground/60 leading-relaxed max-w-3xl" style={{ fontFamily: "var(--font-serif)", fontStyle: "italic" }}>
-                  "Rediseñar algo que ya existe es más complejo que diseñar desde cero — hay que entender por qué falló primero. En este proyecto aprendí que la mayoría de los problemas no eran de interfaz sino de arquitectura: demasiadas decisiones mal distribuidas a lo largo del flujo. Simplificar radicalmente fue la solución, y validarlo con usuarios reales fue lo que dio confianza para hacerlo."
-                </p>
-              </div>
+              <CaseSection label="Lo que aprendí">
+                <div className="space-y-4 text-lg text-foreground/60 leading-relaxed" style={{ maxWidth: "48rem", fontFamily: "var(--font-serif)", fontStyle: "italic" }}>
+                  <p>La simplificación más grande de este proyecto no estuvo en la interfaz, sino en decidir dónde nace cada dato. Mientras la información entrara rota desde la solicitud, ninguna pantalla iba a arreglarla. Por eso ampliar el alcance fue la decisión de diseño más importante, aunque significara entregar más tarde. Volver fácil lo difícil a veces empieza por hacer el proyecto más grande.</p>
+                  <p>Las pruebas moderadas con usuarios fueron las que me dieron confianza para recortar tanto: sin ellas, pasar a 4 campos habría sido una apuesta.</p>
+                </div>
+              </CaseSection>
 
-           {/* CTA */}
+              {/* CTA */}
               <div className="px-8 lg:px-12 py-12 border-t border-border bg-muted/40">
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-                  <div>
-                    <p className="text-lg font-medium text-foreground mb-1" style={{ fontFamily: "var(--font-serif)" }}>
-                      ¿Te interesa saber más sobre este proyecto?
-                    </p>
-                    <a href="https://www.notion.so/aliciaureta/Digitalizaci-n-del-proceso-de-atracci-n-de-talento-en-Teamwork-858b3582d80444e8879397290c9e9670" target="_blank" rel="noopener noreferrer" className="text-sm transition-colors" style={{ color: "var(--primary)" }} onMouseEnter={e => (e.currentTarget.style.textDecoration = "underline")} onMouseLeave={e => (e.currentTarget.style.textDecoration = "none")}>
-                      Ver documentación completa en Notion →
-                    </a>
-                  </div>
+                  <p className="text-lg font-medium text-foreground" style={{ fontFamily: "var(--font-serif)" }}>
+                    ¿Te interesa conversar sobre este proyecto?
+                  </p>
                   <Button variant="outline" className="group/btn" style={{ borderColor: "var(--border)" }} asChild>
                     <Link to="/contacto">
                       Contactar
