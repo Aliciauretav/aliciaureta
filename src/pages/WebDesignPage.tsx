@@ -239,7 +239,7 @@ export function WebDesignPage() {
 
                 {/* Capturas antes/después */}
                 <div className="grid md:grid-cols-2 gap-4">
-                  {["/image/dir_old.png", "/image/dir_new.png"].map((src, i) => (
+                  {["/image/dir_old.webp", "/image/dir_new.webp"].map((src, i) => (
                     <div key={i} className="rounded-xl overflow-hidden border border-border bg-muted aspect-[4/3]">
                       <img
                         src={src}

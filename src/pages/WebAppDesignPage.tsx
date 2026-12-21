@@ -297,7 +297,7 @@ export function WebAppDesignPage() {
                   caption="Cuadro comparativo para gestionar ternas, informe psicolaboral y referencias laborales, generados desde la plataforma."
                 />
                 <CaseFigure
-                  images={[{ src: `${IMG}tw-14-prototipo-remuneraciones.gif`, width: 720, height: 521, maxWidth: "720px", alt: "Animación del prototipo de ingreso del contratado a remuneraciones, con su ficha completa y el envío a Softland" }]}
+                  images={[{ src: `${IMG}tw-14-prototipo-remuneraciones.webp`, width: 720, height: 521, maxWidth: "720px", alt: "Animación del prototipo de ingreso del contratado a remuneraciones, con su ficha completa y el envío a Softland" }]}
                   caption="El último paso del flujo: el ingreso del contratado a remuneraciones, con su ficha completa y el envío a Softland."
                 />
                 <CaseFigure
