@@ -14,8 +14,8 @@ import { useIsMobile } from "../components/ui/use-mobile";
 // ─── DATOS ────────────────────────────────────────────────────────────────────
 
 const metrics = [
-  { icon: TrendingUp, value: "−80%", label: "Tiempo de un proceso de diseño estándar, de ~3 meses a ~15 días, gracias a componentización y flujos estandarizados" },
-  { icon: TrendingUp, value: "−30%",              label: "Reducción en tiempos de diseño aplicando componentización (Atomic Design y design tokens) en el Proyecto 311, bajo plazo no negociable" },
+  { icon: TrendingUp, value: "Meses → semanas", label: "Lo que dura un proceso de diseño estándar, gracias a componentización y flujos estandarizados" },
+  { icon: TrendingUp, value: "Menos tiempo",      label: "De diseño en el Proyecto 311 aplicando componentización (Atomic Design y design tokens), con un plazo que no se podía mover" },
   { icon: Layers,     value: "5 plataformas",     label: "Bajo gobernanza unificada" },
 ];
 
@@ -52,7 +52,7 @@ const outcomes = [
 ];
 
 const otherProjects = [
-  { title: "Proyecto 311 — Digitalización de trámites", body: "Un proyecto de alta complejidad y largo alcance. Bajo una restricción de tiempo no negociable, apliqué la componentización del sistema para entregar los flujos pendientes con un 30% de reducción en tiempos de diseño, sin perder criterio de diseño ni la coherencia con el sistema." },
+  { title: "Proyecto 311 — Digitalización de trámites", body: "Un proyecto de alta complejidad y largo alcance. Bajo una restricción de tiempo no negociable, apliqué la componentización del sistema para entregar los flujos pendientes en bastante menos tiempo de diseño, sin perder criterio de diseño ni la coherencia con el sistema." },
   { title: "Simplicidad — Tono y voz", body: "A través de la gestión y coordinación con distintas áreas, lideré la construcción del manual de tono y voz base con el que hoy trabajan los equipos para comunicarse con los usuarios." },
 ];
 
@@ -352,11 +352,11 @@ export function GovernancePage() {
                 <div className="grid md:grid-cols-2 gap-4" style={{ marginTop: "2rem", marginBottom: "1.5rem" }}>
                   <div className="rounded-xl" style={{ background: "rgba(163,45,45,0.07)", padding: "16px 20px" }}>
                     <p className="text-xs uppercase tracking-wider" style={{ fontWeight: 700, marginBottom: "4px", color: "#A32D2D" }}>Antes</p>
-                    <p className="text-sm text-foreground/60 leading-relaxed">Cambios por preferencia y retrabajo reactivo. Cerca de 3 meses por proceso.</p>
+                    <p className="text-sm text-foreground/60 leading-relaxed">Cambios por preferencia y retrabajo reactivo. Un proceso estándar tomaba meses.</p>
                   </div>
                   <div className="rounded-xl" style={{ background: "rgba(107,79,140,0.07)", padding: "16px 20px" }}>
                     <p className="text-xs uppercase tracking-wider text-primary" style={{ fontWeight: 700, marginBottom: "4px" }}>Hoy</p>
-                    <p className="text-sm text-foreground/60 leading-relaxed">Decisiones argumentadas y ciclos de revisión definidos. Cerca de 15 días por proceso.</p>
+                    <p className="text-sm text-foreground/60 leading-relaxed">Decisiones argumentadas y ciclos de revisión definidos. Un proceso estándar toma semanas.</p>
                   </div>
                 </div>
 

@@ -160,7 +160,7 @@ export function Hero() {
                   className="text-2xl text-foreground"
                   style={{ fontFamily: "var(--font-serif)" }}
                 >
-                  −80%
+                  Meses → semanas
                 </p>
                 <p className="text-xs text-foreground/70 mt-1">
                   AFP Modelo · tiempo de un<br />proceso de diseño estándar

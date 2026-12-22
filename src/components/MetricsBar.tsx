@@ -1,8 +1,8 @@
 const metrics = [
   {
-    value: "−30%",
+    value: "Menos tiempo",
     suffix: "",
-    desc: "AFP Modelo · tiempo de diseño con componentización, en un proyecto con plazo no negociable",
+    desc: "AFP Modelo · de diseño gracias a la componentización, en un proyecto con un plazo que no se podía mover",
   },
   {
     value: "+3 pts",
