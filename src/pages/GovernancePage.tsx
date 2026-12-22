@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
+import { CaseFigure } from "../components/CaseFigure";
 import { ArrowUpRight, ArrowLeft, ArrowRight, ArrowDown, TrendingUp, Layers } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Link } from "react-router-dom";
@@ -134,7 +135,7 @@ function ArchitectureDiagram({ isMobile }: { isMobile: boolean }) {
           ))}
         </div>
         <p className="text-foreground/60" style={{ fontSize: "12px", lineHeight: 1.5, marginTop: "10px" }}>
-          Contenido repetido en cada home. Cerca del 80% de la interacción se concentraba en solo dos secciones.
+          Contenido repetido en cada home. La mayor parte del uso se concentraba en solo dos secciones.
         </p>
       </div>
 
@@ -436,12 +437,21 @@ export function GovernancePage() {
               <CaseSection label="Decisión 3" title="Rediseñar el sitio público a partir de cómo se usaba" muted>
                 <Prose>
                   <p>
-                    Lideré, junto a otro integrante del equipo de diseño, la reestructuración de la arquitectura de información del sitio público. El análisis de uso mostró que cerca del 80% de la interacción se concentraba en solo dos secciones, y que las personas no encontraban información que sí existía en el sitio.
+                    Lideré, junto a otro integrante del equipo de diseño, la reestructuración de la arquitectura de información del sitio público. El análisis de uso mostró que la mayor parte de la interacción se concentraba en solo dos secciones, y que las personas no encontraban información que sí existía en el sitio.
                   </p>
                   <p>
                     Propuse consolidar los tres homes, uno por tipo de usuario, en uno solo con contenido perfilado y un menú organizado por tarea.
                   </p>
                 </Prose>
+                <CaseFigure
+                  sideBySide
+                  zoomable
+                  images={[
+                    { src: "/image/afp-home-antes.webp", alt: "Home anterior del sitio público de AFP Modelo, con pestañas separadas para afiliados, pensionados y empleadores", width: 1340, height: 899 },
+                    { src: "/image/afp-home-despues.webp", alt: "Home actual del sitio público de AFP Modelo, con un solo menú organizado por tarea", width: 1340, height: 899 },
+                  ]}
+                  caption="El home del sitio público antes y después del rediseño: de tres pestañas por tipo de usuario a un menú por tarea. Capturas del sitio publicado, con los datos con fecha ocultos."
+                />
                 <Diagram caption="Esquema de la arquitectura del home, antes y después del rediseño.">
                   <ArchitectureDiagram isMobile={isMobile} />
                 </Diagram>
@@ -460,7 +470,7 @@ export function GovernancePage() {
                 <div style={{ marginTop: "3rem" }}>
                   <Prose>
                     <p>
-                      Meses después del lanzamiento volví a revisar el uso con mapas de calor y analítica de comportamiento: la gente ya no depende del menú para llegar a lo que necesita, y las sesiones en que alguien volvía atrás casi de inmediato bajaron entre un 15% y un 25% frente a los tres meses anteriores. Los datos también me muestran dónde mejorar en la próxima iteración.
+                      Meses después del lanzamiento volví a revisar el uso con mapas de calor y analítica de comportamiento: la gente ya no depende del menú para llegar a lo que necesita, y bajaron las sesiones en que alguien volvía atrás casi de inmediato. Los datos también me muestran dónde mejorar en la próxima iteración.
                     </p>
                   </Prose>
                 </div>

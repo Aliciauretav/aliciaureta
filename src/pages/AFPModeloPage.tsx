@@ -310,7 +310,7 @@ export function AFPModeloPage() {
             {[
               { value: "3 meses → 15 días", label: "En procesos estándar — gracias a componentización y flujos estandarizados" },
               { value: "30%",               label: "De reducción en tiempos de diseño bajo restricción de plazo no negociable" },
-              { value: "3 homes → 1",       label: "Con contenido perfilado — ~80% de la interacción se concentraba en 2 secciones" },
+              { value: "3 homes → 1",       label: "Con contenido perfilado — la mayor parte de la interacción se concentraba en 2 secciones" },
               { value: "5 plataformas",     label: "Bajo gobernanza unificada" },
             ].map(m => (
               <div key={m.label} style={{ background: "#1A1612", padding: "24px" }}>
@@ -413,7 +413,7 @@ export function AFPModeloPage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "24px", marginBottom: "40px" }}>
           {[
-            { title: "Rediseño sitio público", body: "El análisis de uso mostró que cerca del 80% de la interacción se concentraba en solo dos secciones — el sitio funcionaba como paso intermedio hacia el portal privado, no como destino. Al mismo tiempo, el feedback de usuarios señalaba que no encontraban información que ya existía en el sitio. A esto se sumaba una inconsistencia significativa entre la versión desktop y mobile. Con esos hallazgos, propuse consolidar los tres homes en uno con contenido perfilado por tipo de usuario y lideré el proceso de rediseño — desde la arquitectura de información hasta el diseño responsivo. Post-lanzamiento, los mapas de calor confirmaron alta interacción con las secciones priorizadas — validando que el criterio era correcto. Fue también el inicio del análisis post-lanzamiento como práctica sistemática en el equipo." },
+            { title: "Rediseño sitio público", body: "El análisis de uso mostró que la mayor parte de la interacción se concentraba en solo dos secciones — el sitio funcionaba como paso intermedio hacia el portal privado, no como destino. Al mismo tiempo, el feedback de usuarios señalaba que no encontraban información que ya existía en el sitio. A esto se sumaba una inconsistencia significativa entre la versión desktop y mobile. Con esos hallazgos, propuse consolidar los tres homes en uno con contenido perfilado por tipo de usuario y lideré el proceso de rediseño — desde la arquitectura de información hasta el diseño responsivo. Post-lanzamiento, los mapas de calor confirmaron alta interacción con las secciones priorizadas — validando que el criterio era correcto. Fue también el inicio del análisis post-lanzamiento como práctica sistemática en el equipo." },
             { title: "Proyecto 311 — Digitalización de trámites", body: "Un proyecto de alta complejidad y largo alcance. Al revisar los avances existentes detecté inconsistencias críticas que requirieron rediseñar el proceso de diseño desde cero. Desde ese punto, todos los flujos de diseño pasaron por mí. Bajo una restricción de tiempo no negociable, apliqué la componentización del sistema para entregar los flujos pendientes con un 30% de reducción en tiempos de diseño — sin perder criterio de diseño ni la coherencia con el sistema que estábamos construyendo." },
             { title: "Simplicidad — Tono y voz", body: "A través de la gestión y coordinación con distintas áreas, lideré la construcción del manual de tono y voz base con el que hoy trabajan los equipos para comunicarse con los usuarios." },
           ].map(p => (
