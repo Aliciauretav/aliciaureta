@@ -70,22 +70,24 @@ const HEADER_GREEN = "#78BE20";
 function CaseSection({ label, title, muted = false, children }: { label: string; title?: string; muted?: boolean; children: ReactNode }) {
   return (
     <div className={`px-8 lg:px-12 py-12 border-t border-border ${muted ? "bg-muted/40" : ""}`}>
-      <p className="text-xs font-medium tracking-widest uppercase text-primary mb-4">{label}</p>
-      {title && (
-        <h2
-          className="text-foreground mb-6 leading-tight"
-          style={{ fontFamily: "var(--font-serif)", letterSpacing: "-0.02em", fontSize: "clamp(1.5rem, 2.5vw, 1.875rem)", lineHeight: 1.25, maxWidth: "48rem" }}
-        >
-          {title}
-        </h2>
-      )}
+      <div style={{ maxWidth: "48rem", marginLeft: "auto", marginRight: "auto" }}>
+        <p className="text-xs font-medium tracking-widest uppercase text-primary mb-4">{label}</p>
+        {title && (
+          <h2
+            className="text-foreground mb-6 leading-tight"
+            style={{ fontFamily: "var(--font-serif)", letterSpacing: "-0.02em", fontSize: "clamp(1.5rem, 2.5vw, 1.875rem)", lineHeight: 1.25 }}
+          >
+            {title}
+          </h2>
+        )}
+      </div>
       {children}
     </div>
   );
 }
 
 function Prose({ children }: { children: ReactNode }) {
-  return <div className="space-y-4 text-lg text-foreground/70 leading-relaxed" style={{ maxWidth: "48rem" }}>{children}</div>;
+  return <div className="space-y-4 text-lg text-foreground/70 leading-relaxed" style={{ maxWidth: "48rem", marginLeft: "auto", marginRight: "auto" }}>{children}</div>;
 }
 
 /** Contenedor de un esquema, con su leyenda */
@@ -291,7 +293,7 @@ export function GovernancePage() {
                     UX Manager → Líder de Diseño — Servicios financieros regulados · 2024 – presente
                   </span>
                   <p className="text-foreground/60 leading-relaxed mb-6">
-                    El cargo no existía. Instalé el flujo de trabajo y los mínimos de calidad del equipo, un sistema compartido para cinco plataformas y una nueva arquitectura para el sitio público, decidida a partir de datos de uso.
+                    El cargo no existía. Instalé el flujo de trabajo y los mínimos de calidad del equipo y un sistema compartido para cinco plataformas, y apliqué esa metodología en el rediseño del sitio público.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {skills.map((tag) => (
@@ -348,6 +350,7 @@ export function GovernancePage() {
                   </p>
                 </Prose>
 
+                <div style={{ maxWidth: "64rem", marginLeft: "auto", marginRight: "auto" }}>
                 {/* Antes / Hoy */}
                 <div className="grid md:grid-cols-2 gap-4" style={{ marginTop: "2rem", marginBottom: "1.5rem" }}>
                   <div className="rounded-xl" style={{ background: "rgba(163,45,45,0.07)", padding: "16px 20px" }}>
@@ -416,6 +419,7 @@ export function GovernancePage() {
                     </motion.div>
                   ))}
                 </div>
+                </div>
               </CaseSection>
 
               {/* ── DECISIÓN 2 ── */}
@@ -434,13 +438,13 @@ export function GovernancePage() {
               </CaseSection>
 
               {/* ── DECISIÓN 3 ── */}
-              <CaseSection label="Decisión 3" title="Rediseñar el sitio público a partir de cómo se usaba" muted>
+              <CaseSection label="La metodología aplicada" title="El rediseño del sitio público, etapa por etapa" muted>
                 <Prose>
                   <p>
-                    Lideré, junto a otro integrante del equipo de diseño, la reestructuración de la arquitectura de información del sitio público. El análisis de uso mostró que la mayor parte de la interacción se concentraba en solo dos secciones, y que las personas no encontraban información que sí existía en el sitio.
+                    El rediseño del sitio público fue una aplicación completa de esta forma de trabajar. Lo lideré junto a otro integrante del equipo de diseño, y siguió las mismas etapas y mínimos de cualquier proyecto.
                   </p>
                   <p>
-                    Propuse consolidar los tres homes, uno por tipo de usuario, en uno solo con contenido perfilado y un menú organizado por tarea.
+                    En la investigación, el análisis de uso mostró que la mayor parte de la interacción se concentraba en solo dos secciones, y que las personas no encontraban información que sí existía en el sitio. Con esos hallazgos, la propuesta fue consolidar los tres homes, uno por tipo de usuario, en uno solo con contenido perfilado y un menú organizado por tarea.
                   </p>
                 </Prose>
                 <CaseFigure
@@ -450,7 +454,7 @@ export function GovernancePage() {
                     { src: "/image/afp-home-antes.webp", alt: "Home anterior del sitio público de AFP Modelo completo, con pestañas separadas para afiliados, pensionados y empleadores", width: 1340, height: 4312 },
                     { src: "/image/afp-home-despues.webp", alt: "Home actual del sitio público de AFP Modelo completo, con un solo menú organizado por tarea", width: 1340, height: 3775 },
                   ]}
-                  caption="El home completo del sitio público, antes y después del rediseño: de tres pestañas por tipo de usuario a un menú por tarea, y el cuerpo del home reorganizado. Capturas del sitio publicado, con los datos que cambian ocultos."
+                  caption="El home completo del sitio público, antes y después del rediseño: de tres pestañas por tipo de usuario a un menú por tarea, y el cuerpo del home reorganizado. Capturas del sitio publicado."
                 />
                 <Diagram caption="Esquema de la arquitectura del home, antes y después del rediseño.">
                   <ArchitectureDiagram isMobile={isMobile} />
@@ -470,7 +474,7 @@ export function GovernancePage() {
                 <div style={{ marginTop: "3rem" }}>
                   <Prose>
                     <p>
-                      Meses después del lanzamiento volví a revisar el uso con mapas de calor y analítica de comportamiento: la gente ya no depende del menú para llegar a lo que necesita, y bajaron las sesiones en que alguien volvía atrás casi de inmediato. Los datos también me muestran dónde mejorar en la próxima iteración.
+                      En el análisis post-lanzamiento, meses después, volví a revisar el uso con mapas de calor y analítica de comportamiento: la gente ya no depende del menú para llegar a lo que necesita, y bajaron las sesiones en que alguien volvía atrás casi de inmediato. Los datos también me muestran dónde mejorar en la próxima iteración.
                     </p>
                   </Prose>
                 </div>
@@ -478,23 +482,23 @@ export function GovernancePage() {
 
               {/* ── OTROS PROYECTOS ── */}
               <CaseSection label="El mismo marco en otros proyectos">
-                <div className="space-y-6" style={{ maxWidth: "48rem" }}>
+                <div className="space-y-6" style={{ maxWidth: "48rem", marginLeft: "auto", marginRight: "auto" }}>
                   {otherProjects.map((p) => (
                     <div key={p.title} className="border-l-2 border-primary/40 pl-5">
                       <p className="text-sm font-semibold text-foreground mb-1">{p.title}</p>
                       <p className="text-sm text-foreground/60 leading-relaxed">{p.body}</p>
                     </div>
                   ))}
+                  <p className="text-sm text-foreground/40 italic">También se ha aplicado en confirmación de datos de contacto, trámites y servicios en línea, entre otros.</p>
                 </div>
-                <p className="text-sm text-foreground/40 mt-6 italic">También se ha aplicado en confirmación de datos de contacto, trámites y servicios en línea, entre otros.</p>
               </CaseSection>
 
               {/* ── LO QUE APRENDÍ ── */}
               <CaseSection label="Lo que aprendí" muted>
-                <p className="text-lg text-foreground/60 leading-relaxed max-w-3xl mb-4">
+                <p className="text-lg text-foreground/60 leading-relaxed max-w-3xl mx-auto mb-4">
                   Entrar a una organización sin rol de diseño definido significa que nadie sabe exactamente qué esperar de ti, y que tienes que demostrarlo con cada decisión. Lo más difícil no fue construir el sistema: fue construir la convicción, dentro del equipo y hacia arriba, de que el diseño tiene criterio propio y que ese criterio mejora los productos.
                 </p>
-                <p className="text-lg text-foreground/50 leading-relaxed max-w-3xl italic border-l-2 border-primary pl-5" style={{ fontFamily: "var(--font-serif)" }}>
+                <p className="text-lg text-foreground/50 leading-relaxed max-w-3xl mx-auto italic border-l-2 border-primary pl-5" style={{ fontFamily: "var(--font-serif)" }}>
                   Lo más valioso que dejé instalado no es el UI Kit ni los tokens: es un equipo que hoy llega con argumentos a cada presentación.
                 </p>
               </CaseSection>
