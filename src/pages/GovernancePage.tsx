@@ -1,11 +1,14 @@
-import { useEffect } from "react";
+import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
-import { ArrowUpRight, ArrowLeft, TrendingUp, Layers } from "lucide-react";
+import { ArrowUpRight, ArrowLeft, ArrowRight, ArrowDown, TrendingUp, Layers } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { useIsMobile } from "../components/ui/use-mobile";
+
+// Nota: el proyecto usa un CSS de Tailwind ya compilado (src/index.css), así que
+// las utilidades que no aparecen en ese archivo se escriben como estilos en línea.
 
 // ─── DATOS ────────────────────────────────────────────────────────────────────
 
@@ -15,19 +18,19 @@ const metrics = [
   { icon: Layers,     value: "5 plataformas",     label: "Bajo gobernanza unificada" },
 ];
 
-const platforms = [
-  { id: 1, name: "Sitio público",        pending: false },
-  { id: 2, name: "Portal privado",       pending: false },
-  { id: 3, name: "Portal beneficiarios", pending: false },
-  { id: 4, name: "App móvil",            pending: false },
-  { id: 5, name: "Portal empleadores",   pending: true  },
-];
-
 const sharedLayers = [
   "Design Tokens",
   "Tono y voz",
   "Estándares de interacción",
   "Flujo de trabajo estandarizado",
+];
+
+/** Canales que siguen los lineamientos después del sitio público */
+const nextChannels = [
+  { name: "Portal afiliados",     pending: false },
+  { name: "Portal beneficiarios", pending: false },
+  { name: "App móvil",            pending: false },
+  { name: "Portal empleadores",   pending: true  },
 ];
 
 const stages = [
@@ -47,13 +50,196 @@ const outcomes = [
   { title: "Aprender después del lanzamiento", body: "El uso se revisa una semana después y otra vez meses más tarde." },
 ];
 
-const projects = [
-  { title: "Rediseño sitio público", body: "Lideré, junto a otro integrante del equipo de diseño, la reestructuración de la arquitectura de información del sitio público. El análisis de uso mostró que cerca del 80% de la interacción se concentraba en solo dos secciones. Propuse consolidar los tres homes en uno con contenido perfilado por tipo de usuario. Meses después del lanzamiento volví a revisar el uso con mapas de calor y analítica de comportamiento: la gente ya no depende del menú para llegar a lo que necesita, y las sesiones en que alguien volvía atrás casi de inmediato bajaron entre un 15% y un 25% frente a los tres meses anteriores. Los datos también me muestran dónde mejorar en la próxima iteración." },
-  { title: "Proyecto 311 — Digitalización de trámites", body: "Un proyecto de alta complejidad y largo alcance. Bajo una restricción de tiempo no negociable, apliqué la componentización del sistema para entregar los flujos pendientes con un 30% de reducción en tiempos de diseño — sin perder criterio de diseño ni la coherencia con el sistema." },
+const otherProjects = [
+  { title: "Proyecto 311 — Digitalización de trámites", body: "Un proyecto de alta complejidad y largo alcance. Bajo una restricción de tiempo no negociable, apliqué la componentización del sistema para entregar los flujos pendientes con un 30% de reducción en tiempos de diseño, sin perder criterio de diseño ni la coherencia con el sistema." },
   { title: "Simplicidad — Tono y voz", body: "A través de la gestión y coordinación con distintas áreas, lideré la construcción del manual de tono y voz base con el que hoy trabajan los equipos para comunicarse con los usuarios." },
 ];
 
 const skills = ["Liderazgo UX", "Arquitectura de información", "Gobernanza de diseño", "Diseño de procesos", "Gestión de stakeholders", "Sistemas de diseño", "Design Tokens", "UX Writing", "Desarrollo de equipo"];
+
+/** Menú del home único, por tarea (tal como se ve en el sitio público) */
+const taskMenu = ["Productos de ahorro", "Trámites", "Servicios en línea", "¿Por qué AFP Modelo?", "Reforma previsional"];
+
+const HEADER_DARK = "#1C1C1C";
+const HEADER_GREEN = "#78BE20";
+
+// ─── PIEZAS ───────────────────────────────────────────────────────────────────
+
+/** Bloque del caso: antetítulo, título opcional y contenido */
+function CaseSection({ label, title, muted = false, children }: { label: string; title?: string; muted?: boolean; children: ReactNode }) {
+  return (
+    <div className={`px-8 lg:px-12 py-12 border-t border-border ${muted ? "bg-muted/40" : ""}`}>
+      <p className="text-xs font-medium tracking-widest uppercase text-primary mb-4">{label}</p>
+      {title && (
+        <h2
+          className="text-foreground mb-6 leading-tight"
+          style={{ fontFamily: "var(--font-serif)", letterSpacing: "-0.02em", fontSize: "clamp(1.5rem, 2.5vw, 1.875rem)", lineHeight: 1.25, maxWidth: "48rem" }}
+        >
+          {title}
+        </h2>
+      )}
+      {children}
+    </div>
+  );
+}
+
+function Prose({ children }: { children: ReactNode }) {
+  return <div className="space-y-4 text-lg text-foreground/70 leading-relaxed" style={{ maxWidth: "48rem" }}>{children}</div>;
+}
+
+/** Contenedor de un esquema, con su leyenda */
+function Diagram({ caption, children }: { caption: string; children: ReactNode }) {
+  return (
+    <figure style={{ margin: "2.5rem auto 0", maxWidth: "64rem" }}>
+      <div className="rounded-xl border border-border bg-card" style={{ padding: "clamp(1.25rem, 3vw, 2rem)" }}>
+        {children}
+      </div>
+      <figcaption
+        className="text-sm text-foreground/60 leading-relaxed text-center"
+        style={{ marginTop: "1rem", marginLeft: "auto", marginRight: "auto", maxWidth: "48rem" }}
+      >
+        {caption}
+      </figcaption>
+    </figure>
+  );
+}
+
+const smallCaps: CSSProperties = { fontSize: "10px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" };
+
+/** Esquema: de tres homes por tipo de usuario a un home con menú por tarea */
+function ArchitectureDiagram({ isMobile }: { isMobile: boolean }) {
+  const Arrow = isMobile ? ArrowDown : ArrowRight;
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0,1fr) auto minmax(0,1fr)", gap: "20px", alignItems: "center" }}>
+      {/* Antes */}
+      <div>
+        <p style={{ ...smallCaps, color: "#A32D2D", marginBottom: "10px" }}>Antes · 3 homes</p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0,1fr))", gap: "8px" }}>
+          {["Afiliados", "Pensionados", "Empleadores"].map((home) => (
+            <div key={home} className="rounded-lg border border-border" style={{ background: "var(--background-3)", padding: "10px" }}>
+              <p className="text-foreground" style={{ fontSize: "11px", fontWeight: 600, marginBottom: "8px" }}>{home}</p>
+              {[0, 1, 2, 3].map((i) => (
+                <div
+                  key={i}
+                  style={{
+                    height: "6px",
+                    borderRadius: "3px",
+                    marginBottom: "5px",
+                    width: i % 2 === 0 ? "100%" : "70%",
+                    background: i < 2 ? "rgba(163,45,45,0.35)" : "color-mix(in srgb, var(--foreground) 12%, transparent)",
+                  }}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+        <p className="text-foreground/60" style={{ fontSize: "12px", lineHeight: 1.5, marginTop: "10px" }}>
+          Contenido repetido en cada home. Cerca del 80% de la interacción se concentraba en solo dos secciones.
+        </p>
+      </div>
+
+      <div className="flex items-center justify-center" aria-hidden="true">
+        <Arrow className="w-5 h-5 text-primary" />
+      </div>
+
+      {/* Después */}
+      <div>
+        <p className="text-primary" style={{ ...smallCaps, marginBottom: "10px" }}>Hoy · 1 home</p>
+        <div className="rounded-lg border border-border" style={{ background: "var(--background-3)", padding: "10px" }}>
+          <div className="flex flex-wrap" style={{ gap: "4px", marginBottom: "10px" }}>
+            {taskMenu.map((item) => (
+              <span key={item} className="rounded-full border border-primary/30 text-primary" style={{ fontSize: "10px", padding: "2px 8px", background: "rgba(107,79,140,0.08)" }}>
+                {item}
+              </span>
+            ))}
+          </div>
+          {[0, 1].map((i) => (
+            <div key={i} style={{ height: "6px", borderRadius: "3px", marginBottom: "5px", width: i === 0 ? "100%" : "70%", background: "rgba(107,79,140,0.35)" }} />
+          ))}
+          <p className="text-foreground/60" style={{ fontSize: "11px", marginTop: "8px" }}>Contenido perfilado para afiliados, pensionados y empleadores</p>
+        </div>
+        <p className="text-foreground/60" style={{ fontSize: "12px", lineHeight: 1.5, marginTop: "10px" }}>
+          Un solo home, con el menú organizado por lo que la persona viene a hacer.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** Esquema: el header en escritorio, tablet y celular, antes y hoy */
+function HeaderDiagram() {
+  const devices = [
+    { name: "Escritorio", width: "100%" },
+    { name: "Tablet",     width: "72%" },
+    { name: "Celular",    width: "44%" },
+  ];
+  const rows = [
+    { label: "Antes", labelColor: "#A32D2D", colors: [HEADER_DARK, HEADER_GREEN, HEADER_GREEN] },
+    { label: "Hoy",   labelColor: "var(--primary)", colors: [HEADER_DARK, HEADER_DARK, HEADER_DARK] },
+  ];
+  return (
+    <div className="space-y-6">
+      {rows.map((row) => (
+        <div key={row.label}>
+          <p style={{ ...smallCaps, color: row.labelColor, marginBottom: "10px" }}>{row.label}</p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0,1fr))", gap: "12px", alignItems: "end" }}>
+            {devices.map((device, i) => (
+              <div key={device.name} className="flex flex-col items-center">
+                <div className="rounded-lg border border-border overflow-hidden" style={{ width: device.width, background: "var(--background-3)" }}>
+                  <div style={{ height: "14px", background: row.colors[i], display: "flex", alignItems: "center", padding: "0 6px" }}>
+                    <span style={{ width: "14px", height: "6px", borderRadius: "2px", background: i === 0 || row.colors[i] === HEADER_DARK ? HEADER_GREEN : "#FFFFFF" }} />
+                  </div>
+                  <div style={{ height: "40px" }} />
+                </div>
+                <span className="text-foreground/60" style={{ fontSize: "11px", marginTop: "6px" }}>{device.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Esquema: los lineamientos parten en el sitio público y siguen en los demás canales */
+function ChannelsDiagram({ isMobile }: { isMobile: boolean }) {
+  const Arrow = isMobile ? ArrowDown : ArrowRight;
+  return (
+    <div>
+      <p className="text-primary" style={{ ...smallCaps, marginBottom: "10px" }}>Lineamientos compartidos</p>
+      <div className="flex flex-wrap gap-2" style={{ marginBottom: "20px" }}>
+        {sharedLayers.map((l) => (
+          <span key={l} className="text-xs px-3 py-1.5 rounded-full border text-primary border-primary/30" style={{ background: "rgba(107,79,140,0.08)" }}>
+            {l}
+          </span>
+        ))}
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0,1fr) auto minmax(0,1.6fr)", gap: "16px", alignItems: "center" }}>
+        <div className="rounded-xl border border-primary/40 text-center" style={{ background: "rgba(107,79,140,0.08)", padding: "20px 16px" }}>
+          <p className="text-sm font-bold uppercase tracking-wide text-foreground/75">Sitio público</p>
+          <p className="text-primary" style={{ ...smallCaps, marginTop: "6px" }}>Primer canal con los nuevos lineamientos</p>
+        </div>
+        <div className="flex items-center justify-center" aria-hidden="true">
+          <Arrow className="w-5 h-5 text-primary" />
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          {nextChannels.map((c) => (
+            <div
+              key={c.name}
+              className="rounded-xl flex flex-col items-center justify-center text-center"
+              style={{ background: "var(--background-3)", padding: "14px 10px", opacity: c.pending ? 0.6 : 1, minHeight: "72px" }}
+            >
+              <span className="text-xs font-bold uppercase tracking-wide text-foreground/75 leading-tight">{c.name}</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ marginTop: "4px", color: c.pending ? "var(--foreground-muted)" : "var(--primary)" }}>
+                {c.pending ? "UI Kit propio pendiente" : "UI Kit propio"}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 // ─── PÁGINA ───────────────────────────────────────────────────────────────────
 
@@ -86,9 +272,9 @@ export function GovernancePage() {
                 <div className="aspect-[4/3] lg:aspect-auto overflow-hidden" style={{ background: "var(--background-3)" }}>
                   <img
                     src="/afp-portada.webp"
-                    alt="AFP Modelo — Gobernanza UX"
+                    alt="Esquema genérico del design system de AFP Modelo: fundamentos, componentes y productos, en una tablet y un celular"
                     className="w-full h-full object-contain"
-                    loading="lazy"
+                    loading="eager"
                     onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                   />
                 </div>
@@ -100,9 +286,12 @@ export function GovernancePage() {
                     Construir UX desde cero en una organización que aún no sabía que lo necesitaba
                   </h1>
                   <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm mb-6 w-fit" style={{ background: "var(--background-3)", color: "var(--primary)" }}>
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                     UX Manager → Líder de Diseño — Servicios financieros regulados · 2024 – presente
                   </span>
+                  <p className="text-foreground/60 leading-relaxed mb-6">
+                    El cargo no existía. Instalé el flujo de trabajo y los mínimos de calidad del equipo, un sistema compartido para cinco plataformas y una nueva arquitectura para el sitio público, decidida a partir de datos de uso.
+                  </p>
                   <div className="flex flex-wrap gap-2">
                     {skills.map((tag) => (
                       <span key={tag} className="text-xs px-3 py-1.5 rounded-full bg-muted border border-border text-foreground/50">
@@ -111,31 +300,6 @@ export function GovernancePage() {
                     ))}
                   </div>
                 </div>
-              </div>
-
-              {/* ── PUNTO DE PARTIDA ── */}
-              <div className="px-8 lg:px-12 py-12 border-t border-border bg-muted/40">
-                <p className="text-xs font-medium tracking-widest uppercase text-primary mb-4">El punto de partida</p>
-                <p className="text-lg text-foreground/70 leading-relaxed max-w-3xl mb-4">
-                  El cargo no existía antes de que yo llegara. El área de diseño era un servicio de maquetación: tres personas que ejecutaban instrucciones, sin criterio propio, sin autoridad sobre las decisiones y sin nadie responsable de la coherencia entre productos. Con el tiempo, el equipo pasó de tres a cinco personas.
-                </p>
-                <p className="text-lg text-foreground/70 leading-relaxed max-w-3xl">
-                  CX definía los textos. Los stakeholders pedían cambios por preferencia. Desarrollo editaba lo que no le convenía. Y el único control de calidad era verificar que el flujo existiera — no que funcionara bien para el usuario.
-                </p>
-              </div>
-
-              {/* ── LO QUE CONSTRUÍ ── */}
-              <div className="px-8 lg:px-12 py-12 border-t border-border">
-                <p className="text-xs font-medium tracking-widest uppercase text-primary mb-4">Lo que construí</p>
-                <p className="text-lg text-foreground/70 leading-relaxed max-w-3xl mb-4">
-                  Mi trabajo fue instalar la infraestructura que le dio al diseño un lugar real en la organización. No en un proyecto aislado — de manera transversal, en paralelo a la operación diaria.
-                </p>
-                <p className="text-lg text-foreground/70 leading-relaxed max-w-3xl mb-4">
-                  Diseñé el flujo de trabajo del equipo desde cero: levantamiento, análisis, propuesta, revisión, presentación y handoff — con mínimos exigibles en cada etapa. Estandaricé los entregables, establecí el tono y voz, construí los design tokens que hoy comparten las cinco plataformas del ecosistema digital, y definí cómo se argumentan las decisiones de diseño frente a stakeholders y desarrollo.
-                </p>
-                <p className="text-lg text-foreground/70 leading-relaxed max-w-3xl">
-                  El resultado más concreto: las propuestas dejaron de nacer de instrucciones y empezaron a nacer de análisis. Lo que antes tardaba cerca de tres meses en un proceso sencillo, hoy toma aproximadamente quince días.
-                </p>
               </div>
 
               {/* ── MÉTRICAS ── */}
@@ -161,17 +325,30 @@ export function GovernancePage() {
                     );
                   })}
                 </div>
-
               </div>
 
-              {/* ── CÓMO TRABAJA EL EQUIPO HOY ── */}
-              <div className="px-8 lg:px-12 py-12 border-t border-border">
-                <p className="text-xs font-medium tracking-widest uppercase text-primary mb-2">Cómo trabaja el equipo hoy</p>
-                <h2 className="text-xl text-foreground mb-2" style={{ fontFamily: "var(--font-serif)" }}>De iterar por preferencia a avanzar con mínimos</h2>
-                <p className="text-sm text-foreground/50 mb-8 max-w-lg">Cada etapa tiene un mínimo exigible antes de pasar a la siguiente. Eso evita rondas de cambios sin fundamento y deja claro quién decide, con qué criterio y en qué momento.</p>
+              {/* ── PUNTO DE PARTIDA ── */}
+              <CaseSection label="El punto de partida">
+                <Prose>
+                  <p>
+                    El área de diseño era un servicio de maquetación: tres personas que ejecutaban instrucciones, sin autoridad sobre las decisiones y sin nadie responsable de la coherencia entre productos. Con el tiempo, el equipo pasó de tres a cinco personas.
+                  </p>
+                  <p>
+                    CX definía los textos. Los stakeholders pedían cambios por preferencia. Desarrollo editaba lo que no le convenía. Y el único control de calidad era verificar que el flujo existiera, no que funcionara bien para el usuario.
+                  </p>
+                </Prose>
+              </CaseSection>
+
+              {/* ── DECISIÓN 1 ── */}
+              <CaseSection label="Decisión 1" title="Avanzar con mínimos exigibles, no por preferencia" muted>
+                <Prose>
+                  <p>
+                    Diseñé el flujo de trabajo del equipo desde cero, con un mínimo exigible en cada etapa antes de pasar a la siguiente. Eso evita rondas de cambios sin fundamento y deja claro quién decide, con qué criterio y en qué momento.
+                  </p>
+                </Prose>
 
                 {/* Antes / Hoy */}
-                <div className="grid md:grid-cols-2 gap-4 mb-6">
+                <div className="grid md:grid-cols-2 gap-4" style={{ marginTop: "2rem", marginBottom: "1.5rem" }}>
                   <div className="rounded-xl" style={{ background: "rgba(163,45,45,0.07)", padding: "16px 20px" }}>
                     <p className="text-xs uppercase tracking-wider" style={{ fontWeight: 700, marginBottom: "4px", color: "#A32D2D" }}>Antes</p>
                     <p className="text-sm text-foreground/60 leading-relaxed">Cambios por preferencia y retrabajo reactivo. Cerca de 3 meses por proceso.</p>
@@ -238,77 +415,79 @@ export function GovernancePage() {
                     </motion.div>
                   ))}
                 </div>
-              </div>
+              </CaseSection>
 
-              {/* ── ECOSISTEMA ── */}
-              <div className="px-8 lg:px-12 py-12 border-t border-border bg-muted/40">
-                <p className="text-xs font-medium tracking-widest uppercase text-primary mb-2">El ecosistema que gobierna</p>
-                <h2 className="text-xl text-foreground mb-2" style={{ fontFamily: "var(--font-serif)" }}>Un sistema compartido para cinco plataformas</h2>
-                <p className="text-sm text-foreground/50 mb-8 max-w-lg">Cada plataforma tiene sus propios usuarios y alcances técnicos. La gobernanza garantiza coherencia sin aplanar esas diferencias.</p>
+              {/* ── DECISIÓN 2 ── */}
+              <CaseSection label="Decisión 2" title="Un sistema compartido para cinco plataformas, empezando por el sitio público">
+                <Prose>
+                  <p>
+                    Estandaricé los entregables, establecí el tono y voz y construí los design tokens que hoy comparten las cinco plataformas del ecosistema digital. Cada plataforma tiene sus propios usuarios y alcances técnicos, así que cada una arma su UI Kit a partir de los mismos lineamientos.
+                  </p>
+                  <p>
+                    El sitio público fue el primer diseño con los nuevos lineamientos. Desde ahí, cada canal que se rediseña toma ese mismo estilo, y hoy estoy preparando el design system para trabajar con IA.
+                  </p>
+                </Prose>
+                <Diagram caption="Esquema: los lineamientos compartidos parten en el sitio público y siguen en los demás canales, cada uno con su UI Kit.">
+                  <ChannelsDiagram isMobile={isMobile} />
+                </Diagram>
+              </CaseSection>
 
-                {/* Lineamientos compartidos */}
-                <div className="mb-6">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-primary mb-3">Lineamientos compartidos — Gobernanza UX Manager</p>
-                  <div className="flex flex-wrap gap-2">
-                    {sharedLayers.map((l) => (
-                      <span key={l} className="text-xs px-3 py-1.5 rounded-full border text-primary border-primary/30" style={{ background: "rgba(107,79,140,0.08)" }}>
-                        {l}
-                      </span>
-                    ))}
-                  </div>
+              {/* ── DECISIÓN 3 ── */}
+              <CaseSection label="Decisión 3" title="Rediseñar el sitio público a partir de cómo se usaba" muted>
+                <Prose>
+                  <p>
+                    Lideré, junto a otro integrante del equipo de diseño, la reestructuración de la arquitectura de información del sitio público. El análisis de uso mostró que cerca del 80% de la interacción se concentraba en solo dos secciones, y que las personas no encontraban información que sí existía en el sitio.
+                  </p>
+                  <p>
+                    Propuse consolidar los tres homes, uno por tipo de usuario, en uno solo con contenido perfilado y un menú organizado por tarea.
+                  </p>
+                </Prose>
+                <Diagram caption="Esquema de la arquitectura del home, antes y después del rediseño.">
+                  <ArchitectureDiagram isMobile={isMobile} />
+                </Diagram>
+
+                <div style={{ marginTop: "3rem" }}>
+                  <Prose>
+                    <p>
+                      El análisis también mostraba una inconsistencia importante entre escritorio y celular. Antes, el header pasaba a verde en tablet y celular; con el nuevo estilo se mantiene negro en todos los tamaños.
+                    </p>
+                  </Prose>
                 </div>
+                <Diagram caption="Esquema del header en escritorio, tablet y celular, antes y con el nuevo estilo.">
+                  <HeaderDiagram />
+                </Diagram>
 
-                {/* Plataformas */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {platforms.map((p) => (
-                    <div
-                      key={p.id}
-                      className="rounded-xl p-6 flex flex-col items-center justify-center gap-2 text-center"
-                      style={{
-                        opacity: p.pending ? 0.6 : 1,
-                        background: "var(--background-3)",
-                        minHeight: "92px",
-                      }}
-                    >
-                      <span className="text-sm font-bold uppercase tracking-wide text-foreground/75 leading-tight">{p.name}</span>
-                      {p.pending ? (
-                        <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--foreground-muted)" }}>
-                          Pendiente · <span className="text-foreground/40">UI Kit propio</span>
-                        </span>
-                      ) : (
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-primary">UI Kit propio</span>
-                      )}
-                    </div>
-                  ))}
+                <div style={{ marginTop: "3rem" }}>
+                  <Prose>
+                    <p>
+                      Meses después del lanzamiento volví a revisar el uso con mapas de calor y analítica de comportamiento: la gente ya no depende del menú para llegar a lo que necesita, y las sesiones en que alguien volvía atrás casi de inmediato bajaron entre un 15% y un 25% frente a los tres meses anteriores. Los datos también me muestran dónde mejorar en la próxima iteración.
+                    </p>
+                  </Prose>
                 </div>
-                <p className="text-xs text-foreground/35 mt-3 leading-relaxed">Cada plataforma construye su UI Kit a partir de los lineamientos compartidos, adaptado a su ambiente de desarrollo y alcances técnicos.</p>
-              </div>
+              </CaseSection>
 
-              {/* ── CÓMO SE VE CUANDO FUNCIONA ── */}
-              <div className="px-8 lg:px-12 py-12 border-t border-border">
-                <p className="text-xs font-medium tracking-widest uppercase text-primary mb-4">Cómo se ve cuando funciona</p>
-                <p className="text-lg text-foreground/70 leading-relaxed mb-6">Los proyectos son la evidencia de que el sistema escala:</p>
-                <div className="space-y-6">
-                  {projects.map((p) => (
+              {/* ── OTROS PROYECTOS ── */}
+              <CaseSection label="El mismo marco en otros proyectos">
+                <div className="space-y-6" style={{ maxWidth: "48rem" }}>
+                  {otherProjects.map((p) => (
                     <div key={p.title} className="border-l-2 border-primary/40 pl-5">
                       <p className="text-sm font-semibold text-foreground mb-1">{p.title}</p>
                       <p className="text-sm text-foreground/60 leading-relaxed">{p.body}</p>
                     </div>
                   ))}
                 </div>
-                <p className="text-sm text-foreground/40 mt-6 italic">El mismo marco se ha aplicado en distintos proyectos como confirmación de datos de contacto, trámites y servicios en línea, entre otros.</p>
-              </div>
+                <p className="text-sm text-foreground/40 mt-6 italic">También se ha aplicado en confirmación de datos de contacto, trámites y servicios en línea, entre otros.</p>
+              </CaseSection>
 
               {/* ── LO QUE APRENDÍ ── */}
-              <div className="px-8 lg:px-12 py-12 border-t border-border bg-muted/40">
-                <p className="text-xs font-medium tracking-widest uppercase text-primary mb-4">Lo que aprendí</p>
+              <CaseSection label="Lo que aprendí" muted>
                 <p className="text-lg text-foreground/60 leading-relaxed max-w-3xl mb-4">
-                  Entrar a una organización sin rol de diseño definido significa que nadie sabe exactamente qué esperar de ti — y que tienes que demostrarlo con cada decisión. Lo más difícil no fue construir el sistema: fue construir la convicción, dentro del equipo y hacia arriba, de que el diseño tiene criterio propio y que ese criterio mejora los productos.
+                  Entrar a una organización sin rol de diseño definido significa que nadie sabe exactamente qué esperar de ti, y que tienes que demostrarlo con cada decisión. Lo más difícil no fue construir el sistema: fue construir la convicción, dentro del equipo y hacia arriba, de que el diseño tiene criterio propio y que ese criterio mejora los productos.
                 </p>
                 <p className="text-lg text-foreground/50 leading-relaxed max-w-3xl italic border-l-2 border-primary pl-5" style={{ fontFamily: "var(--font-serif)" }}>
-                  Lo más valioso que dejé instalado no es el UI Kit ni los tokens — es un equipo que hoy llega con argumentos a cada presentación.
+                  Lo más valioso que dejé instalado no es el UI Kit ni los tokens: es un equipo que hoy llega con argumentos a cada presentación.
                 </p>
-              </div>
+              </CaseSection>
 
               {/* ── CTA ── */}
               <div className="px-8 lg:px-12 py-12 border-t border-border">
