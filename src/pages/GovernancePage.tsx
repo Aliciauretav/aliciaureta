@@ -484,7 +484,7 @@ export function GovernancePage() {
               <CaseSection label="El mismo marco en otros proyectos">
                 <div className="space-y-6" style={{ maxWidth: "48rem", marginLeft: "auto", marginRight: "auto" }}>
                   {otherProjects.map((p) => (
-                    <div key={p.title} className="border-l-2 border-primary/40 pl-5">
+                    <div key={p.title} style={{ borderLeft: "2px solid color-mix(in srgb, var(--primary) 40%, transparent)", paddingLeft: "1.25rem" }}>
                       <p className="text-sm font-semibold text-foreground mb-1">{p.title}</p>
                       <p className="text-sm text-foreground/60 leading-relaxed">{p.body}</p>
                     </div>
@@ -495,10 +495,10 @@ export function GovernancePage() {
 
               {/* ── LO QUE APRENDÍ ── */}
               <CaseSection label="Lo que aprendí" muted>
-                <p className="text-lg text-foreground/60 leading-relaxed max-w-3xl mx-auto mb-4">
+                <p className="text-lg text-foreground/60 leading-relaxed mb-4" style={{ maxWidth: "48rem", marginLeft: "auto", marginRight: "auto" }}>
                   Entrar a una organización sin rol de diseño definido significa que nadie sabe exactamente qué esperar de ti, y que tienes que demostrarlo con cada decisión. Lo más difícil no fue construir el sistema: fue construir la convicción, dentro del equipo y hacia arriba, de que el diseño tiene criterio propio y que ese criterio mejora los productos.
                 </p>
-                <p className="text-lg text-foreground/50 leading-relaxed max-w-3xl mx-auto italic border-l-2 border-primary pl-5" style={{ fontFamily: "var(--font-serif)" }}>
+                <p className="text-lg text-foreground/50 leading-relaxed italic" style={{ fontFamily: "var(--font-serif)", maxWidth: "48rem", marginLeft: "auto", marginRight: "auto", borderLeft: "2px solid var(--primary)", paddingLeft: "1.25rem" }}>
                   Lo más valioso que dejé instalado no es el UI Kit ni los tokens: es un equipo que hoy llega con argumentos a cada presentación.
                 </p>
               </CaseSection>
