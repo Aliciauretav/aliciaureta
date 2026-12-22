@@ -447,10 +447,10 @@ export function GovernancePage() {
                   sideBySide
                   zoomable
                   images={[
-                    { src: "/image/afp-home-antes.webp", alt: "Home anterior del sitio público de AFP Modelo, con pestañas separadas para afiliados, pensionados y empleadores", width: 1340, height: 899 },
-                    { src: "/image/afp-home-despues.webp", alt: "Home actual del sitio público de AFP Modelo, con un solo menú organizado por tarea", width: 1340, height: 899 },
+                    { src: "/image/afp-home-antes.webp", alt: "Home anterior del sitio público de AFP Modelo completo, con pestañas separadas para afiliados, pensionados y empleadores", width: 1340, height: 4312 },
+                    { src: "/image/afp-home-despues.webp", alt: "Home actual del sitio público de AFP Modelo completo, con un solo menú organizado por tarea", width: 1340, height: 3775 },
                   ]}
-                  caption="El home del sitio público antes y después del rediseño: de tres pestañas por tipo de usuario a un menú por tarea. Capturas del sitio publicado, con los datos con fecha ocultos."
+                  caption="El home completo del sitio público, antes y después del rediseño: de tres pestañas por tipo de usuario a un menú por tarea, y el cuerpo del home reorganizado. Capturas del sitio publicado, con los datos que cambian ocultos."
                 />
                 <Diagram caption="Esquema de la arquitectura del home, antes y después del rediseño.">
                   <ArchitectureDiagram isMobile={isMobile} />
