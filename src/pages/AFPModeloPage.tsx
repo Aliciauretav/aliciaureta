@@ -273,7 +273,7 @@ export function AFPModeloPage() {
 
         {/* ── HEADER ── */}
         <span style={S.eyebrow}>Design Leadership · Gobernanza · Transformación organizacional</span>
-        <h1 style={S.h1}>Construir UX desde cero en una organización que aún no sabía que lo necesitaba</h1>
+        <h1 style={S.h1}>Del maquetado a la gobernanza de diseño en una AFP</h1>
 
         <div style={{ display: "flex", gap: "8px", marginBottom: "40px", flexWrap: "wrap" }}>
           {["UX Manager", "Servicios financieros regulados", "2 años"].map(t => (
@@ -301,16 +301,16 @@ export function AFPModeloPage() {
         <span style={S.label}>Lo que construí</span>
         <p style={S.body}>Mi trabajo fue instalar la infraestructura que le dio al diseño un lugar real en la organización. No en un proyecto aislado — de manera transversal, en paralelo a la operación diaria.</p>
         <p style={S.body}>Diseñé el flujo de trabajo del equipo desde cero: levantamiento, análisis, propuesta, revisión, presentación y handoff — con mínimos exigibles en cada etapa. Estandaricé los entregables, establecí el tono y voz, construí los design tokens que hoy comparten las cinco plataformas del ecosistema digital, y definí cómo se argumentan las decisiones de diseño frente a stakeholders y desarrollo.</p>
-        <p style={S.body}>El resultado más concreto: las propuestas dejaron de nacer de instrucciones y empezaron a nacer de análisis. Lo que antes tardaba cerca de tres meses en un proceso sencillo, hoy toma aproximadamente quince días.</p>
+        <p style={S.body}>El resultado más concreto: las propuestas dejaron de nacer de instrucciones y empezaron a nacer de análisis. Lo que antes tardaba meses en un proceso sencillo, hoy toma semanas.</p>
 
         {/* Métricas */}
         <div style={{ marginTop: "40px", marginBottom: "32px" }}>
           <span style={{ fontSize: "10px", fontWeight: "700", color: "rgba(229,220,196,0.3)", textTransform: "uppercase", letterSpacing: "0.12em", display: "block", marginBottom: "16px" }}>Resultados medibles</span>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "1px", background: "rgba(229,220,196,0.08)", border: "1px solid rgba(229,220,196,0.08)", borderRadius: "12px", overflow: "hidden" }}>
             {[
-              { value: "3 meses → 15 días", label: "En procesos estándar — gracias a componentización y flujos estandarizados" },
-              { value: "30%",               label: "De reducción en tiempos de diseño bajo restricción de plazo no negociable" },
-              { value: "3 homes → 1",       label: "Con contenido perfilado — ~80% de la interacción se concentraba en 2 secciones" },
+              { value: "Meses → semanas",   label: "En procesos estándar — gracias a componentización y flujos estandarizados" },
+              { value: "Menos tiempo",      label: "De diseño, con un plazo que no se podía mover" },
+              { value: "3 homes → 1",       label: "Con contenido perfilado — la mayor parte de la interacción se concentraba en 2 secciones" },
               { value: "5 plataformas",     label: "Bajo gobernanza unificada" },
             ].map(m => (
               <div key={m.label} style={{ background: "#1A1612", padding: "24px" }}>
@@ -344,13 +344,13 @@ export function AFPModeloPage() {
         <p style={S.artefactDesc}>El cambio no fue solo visual — fue estructural. Redefinir quién decide, con qué criterio y en qué momento fue la base de todo lo que vino después.</p>
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 40px 1fr", alignItems: "start", marginBottom: "64px" }}>
-          <FlowColumn title="Antes" subtitle="Decisiones por jerarquía, sin criterio de diseño" time="~3 meses por proceso" steps={steps_before} accentColor="rgba(180,80,80,0.7)" labelBg="rgba(180,80,80,0.1)" showBefore={true} />
+          <FlowColumn title="Antes" subtitle="Decisiones por jerarquía, sin criterio de diseño" time="Meses por proceso" steps={steps_before} accentColor="rgba(180,80,80,0.7)" labelBg="rgba(180,80,80,0.1)" showBefore={true} />
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", paddingTop: "64px" }}>
             <div style={{ width: "1px", flex: 1, background: "rgba(229,220,196,0.1)" }} />
             <span style={{ fontSize: "14px", color: "rgba(229,220,196,0.2)", padding: "8px 0" }}>→</span>
             <div style={{ width: "1px", flex: 1, background: "rgba(229,220,196,0.1)" }} />
           </div>
-          <FlowColumn title="Después" subtitle="Origen múltiple, propuestas fundamentadas con criterio" time="~15 días por proceso" steps={steps_after} accentColor="#6B4F8C" labelBg="rgba(107,79,140,0.15)" showContinuity={true} />
+          <FlowColumn title="Después" subtitle="Origen múltiple, propuestas fundamentadas con criterio" time="Semanas por proceso" steps={steps_after} accentColor="#6B4F8C" labelBg="rgba(107,79,140,0.15)" showContinuity={true} />
         </div>
 
         {/* ── ARTEFACTO 2 ── */}
@@ -413,8 +413,8 @@ export function AFPModeloPage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "24px", marginBottom: "40px" }}>
           {[
-            { title: "Rediseño sitio público", body: "El análisis de uso mostró que cerca del 80% de la interacción se concentraba en solo dos secciones — el sitio funcionaba como paso intermedio hacia el portal privado, no como destino. Al mismo tiempo, el feedback de usuarios señalaba que no encontraban información que ya existía en el sitio. A esto se sumaba una inconsistencia significativa entre la versión desktop y mobile. Con esos hallazgos, propuse consolidar los tres homes en uno con contenido perfilado por tipo de usuario y lideré el proceso de rediseño — desde la arquitectura de información hasta el diseño responsivo. Post-lanzamiento, los mapas de calor confirmaron alta interacción con las secciones priorizadas — validando que el criterio era correcto. Fue también el inicio del análisis post-lanzamiento como práctica sistemática en el equipo." },
-            { title: "Proyecto 311 — Digitalización de trámites", body: "Un proyecto de alta complejidad y largo alcance. Al revisar los avances existentes detecté inconsistencias críticas que requirieron rediseñar el proceso de diseño desde cero. Desde ese punto, todos los flujos de diseño pasaron por mí. Bajo una restricción de tiempo no negociable, apliqué la componentización del sistema para entregar los flujos pendientes con un 30% de reducción en tiempos de diseño — sin perder criterio de diseño ni la coherencia con el sistema que estábamos construyendo." },
+            { title: "Rediseño sitio público", body: "El análisis de uso mostró que la mayor parte de la interacción se concentraba en solo dos secciones — el sitio funcionaba como paso intermedio hacia el portal privado, no como destino. Al mismo tiempo, el feedback de usuarios señalaba que no encontraban información que ya existía en el sitio. A esto se sumaba una inconsistencia significativa entre la versión desktop y mobile. Con esos hallazgos, propuse consolidar los tres homes en uno con contenido perfilado por tipo de usuario y lideré el proceso de rediseño — desde la arquitectura de información hasta el diseño responsivo. Post-lanzamiento, los mapas de calor confirmaron alta interacción con las secciones priorizadas — validando que el criterio era correcto. Fue también el inicio del análisis post-lanzamiento como práctica sistemática en el equipo." },
+            { title: "Proyecto 311 — Digitalización de trámites", body: "Un proyecto de alta complejidad y largo alcance. Al revisar los avances existentes detecté inconsistencias críticas que requirieron rediseñar el proceso de diseño desde cero. Desde ese punto, todos los flujos de diseño pasaron por mí. Bajo una restricción de tiempo no negociable, apliqué la componentización del sistema para entregar los flujos pendientes en bastante menos tiempo de diseño — sin perder criterio de diseño ni la coherencia con el sistema que estábamos construyendo." },
             { title: "Simplicidad — Tono y voz", body: "A través de la gestión y coordinación con distintas áreas, lideré la construcción del manual de tono y voz base con el que hoy trabajan los equipos para comunicarse con los usuarios." },
           ].map(p => (
             <div key={p.title} style={{ borderLeft: "2px solid rgba(107,79,140,0.4)", paddingLeft: "20px" }}>

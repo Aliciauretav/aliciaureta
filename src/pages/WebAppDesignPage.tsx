@@ -32,22 +32,24 @@ const IMG = "/image/";
 function CaseSection({ label, title, muted = false, children }: { label: string; title?: string; muted?: boolean; children: ReactNode }) {
   return (
     <div className={`px-8 lg:px-12 py-12 border-t border-border ${muted ? "bg-muted/40" : ""}`}>
-      <p className="text-xs font-medium tracking-widest uppercase text-primary mb-4">{label}</p>
-      {title && (
-        <h2
-          className="text-foreground mb-6 leading-tight"
-          style={{ fontFamily: "var(--font-serif)", letterSpacing: "-0.02em", fontSize: "clamp(1.5rem, 2.5vw, 1.875rem)", lineHeight: 1.25, maxWidth: "48rem" }}
-        >
-          {title}
-        </h2>
-      )}
+      <div style={{ maxWidth: "48rem", marginLeft: "auto", marginRight: "auto" }}>
+        <p className="text-xs font-medium tracking-widest uppercase text-primary mb-4">{label}</p>
+        {title && (
+          <h2
+            className="text-foreground mb-6 leading-tight"
+            style={{ fontFamily: "var(--font-serif)", letterSpacing: "-0.02em", fontSize: "clamp(1.5rem, 2.5vw, 1.875rem)", lineHeight: 1.25 }}
+          >
+            {title}
+          </h2>
+        )}
+      </div>
       {children}
     </div>
   );
 }
 
 function Prose({ children }: { children: ReactNode }) {
-  return <div className="space-y-4 text-lg text-foreground/70 leading-relaxed" style={{ maxWidth: "48rem" }}>{children}</div>;
+  return <div className="space-y-4 text-lg text-foreground/70 leading-relaxed" style={{ maxWidth: "48rem", marginLeft: "auto", marginRight: "auto" }}>{children}</div>;
 }
 
 export function WebAppDesignPage() {
@@ -171,7 +173,7 @@ export function WebAppDesignPage() {
                 <Prose>
                   <p>Cuatro perfiles con necesidades distintas dentro de un mismo flujo: psicólogos y analistas de reclutamiento, analistas de RRHH y KAM de operaciones. Entrevisté a 5 usuarios de estos perfiles y después validé los flujos con pruebas de usabilidad moderadas.</p>
                 </Prose>
-                <div className="grid md:grid-cols-2 gap-6" style={{ marginTop: "2rem", maxWidth: "64rem" }}>
+                <div className="grid md:grid-cols-2 gap-6" style={{ marginTop: "2rem", maxWidth: "64rem", marginLeft: "auto", marginRight: "auto" }}>
                   {quotes.map((q) => (
                     <blockquote key={q.author} style={{ borderLeft: "2px solid var(--primary)", paddingLeft: "1.25rem", borderRadius: 0 }}>
                       <p className="text-base text-foreground/70 leading-relaxed mb-2" style={{ fontFamily: "var(--font-serif)", fontStyle: "italic" }}>
@@ -189,7 +191,7 @@ export function WebAppDesignPage() {
 
               {/* Proceso */}
               <CaseSection label="Proceso de diseño">
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "1rem" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "1rem", maxWidth: "64rem", marginLeft: "auto", marginRight: "auto" }}>
                   {process.map((step, i) => {
                     const Icon = step.icon;
                     return (
@@ -309,7 +311,7 @@ export function WebAppDesignPage() {
 
               {/* Lo que aprendí */}
               <CaseSection label="Lo que aprendí">
-                <div className="space-y-4 text-lg text-foreground/60 leading-relaxed" style={{ maxWidth: "48rem", fontFamily: "var(--font-serif)", fontStyle: "italic" }}>
+                <div className="space-y-4 text-lg text-foreground/60 leading-relaxed" style={{ maxWidth: "48rem", marginLeft: "auto", marginRight: "auto", fontFamily: "var(--font-serif)", fontStyle: "italic" }}>
                   <p>La simplificación más grande de este proyecto no estuvo en la interfaz, sino en decidir dónde nace cada dato. Mientras la información entrara rota desde la solicitud, ninguna pantalla iba a arreglarla. Por eso ampliar el alcance fue la decisión de diseño más importante, aunque significara entregar más tarde. Volver fácil lo difícil a veces empieza por hacer el proyecto más grande.</p>
                   <p>Las pruebas moderadas con usuarios fueron las que me dieron confianza para recortar tanto: sin ellas, pasar a 4 campos habría sido una apuesta.</p>
                 </div>

@@ -19,11 +19,11 @@ const professionalProjects: Project[] = [
     id: "governance",
     href: "/proyectos/governance",
     category: "DESIGN LEADERSHIP · GOBERNANZA · TRANSFORMACIÓN ORGANIZACIONAL",
-    title: "Construir UX desde cero en una organización que aún no sabía que lo necesitaba",
+    title: "Del maquetado a la gobernanza de diseño en una AFP",
     description: "El cargo no existía. En dos años construí la gobernanza, los procesos y el criterio que le dieron al diseño un lugar real en la organización.",
     tags: ["Liderazgo UX", "Gobernanza de diseño", "Diseño de procesos", "Gestión de stakeholders", "Sistemas de diseño", "Design Tokens", "UX Writing", "Desarrollo de equipo"],
     metrics: [
-      { num: "−30%", label: "Tiempo de diseño en el Proyecto 311" },
+      { num: "Menos tiempo", label: "De diseño en el Proyecto 311, con un plazo que no se podía mover" },
       { num: "5 plataformas", label: "Bajo gobernanza unificada" },
     ],
     image: "/afp-portada.webp",
