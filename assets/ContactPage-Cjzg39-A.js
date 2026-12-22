@@ -1,1 +1,0 @@
-import{r as a,j as s,N as t,C as e,F as o}from"./index-DnnCjQWc.js";function n(){return a.useEffect(()=>{window.scrollTo(0,0)},[]),s.jsxs("div",{className:"min-h-screen",children:[s.jsx(t,{}),s.jsx("main",{className:"pt-20",children:s.jsx(e,{})}),s.jsx(o,{})]})}export{n as ContactPage};
