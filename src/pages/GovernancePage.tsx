@@ -286,7 +286,7 @@ export function GovernancePage() {
                     Design Leadership · Gobernanza · Transformación organizacional
                   </p>
                   <h1 className="text-3xl lg:text-4xl text-foreground mb-5 leading-tight" style={{ fontFamily: "var(--font-serif)", letterSpacing: "-0.02em" }}>
-                    Construir UX desde cero en una organización que aún no sabía que lo necesitaba
+                    Del maquetado a la gobernanza de diseño en una AFP
                   </h1>
                   <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm mb-6 w-fit" style={{ background: "var(--background-3)", color: "var(--primary)" }}>
                     <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />

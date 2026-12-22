@@ -273,7 +273,7 @@ export function AFPModeloPage() {
 
         {/* ── HEADER ── */}
         <span style={S.eyebrow}>Design Leadership · Gobernanza · Transformación organizacional</span>
-        <h1 style={S.h1}>Construir UX desde cero en una organización que aún no sabía que lo necesitaba</h1>
+        <h1 style={S.h1}>Del maquetado a la gobernanza de diseño en una AFP</h1>
 
         <div style={{ display: "flex", gap: "8px", marginBottom: "40px", flexWrap: "wrap" }}>
           {["UX Manager", "Servicios financieros regulados", "2 años"].map(t => (
